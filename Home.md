@@ -3,5 +3,5 @@ Redisson provides a distributed and scalable Java data structures (Set, SortedSe
 Redisson supports follow Redis configurations:
 
 1. [Sentinel servers](http://redis.io/topics/sentinel)
-2. [Master/Slave server](http://redis.io/topics/replication)
+2. [Master/Slave servers](http://redis.io/topics/replication)
 3. [Single server](http://redis.io/topics/config)
