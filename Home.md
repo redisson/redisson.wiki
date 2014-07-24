@@ -7,3 +7,4 @@ Redisson supports follow Redis configurations:
 3. [Single server](http://redis.io/topics/config)
 
 [Configuration examples](https://github.com/mrniko/redisson/wiki/Config-examples)
+[Usage examples](https://github.com/mrniko/redisson/wiki/Usage-examples)
