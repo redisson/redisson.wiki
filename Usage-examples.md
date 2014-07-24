@@ -4,6 +4,7 @@ Redisson redisson = Redisson.create();
 
 RBucket<AnyObject> bucket = redisson.getBucket("anyObject");
 bucket.set(new AnyObject());
+bucket.setAsync(new AnyObject());
 AnyObject obj = bucket.get();
 
 redisson.shutdown();
@@ -19,6 +20,12 @@ SomeObject obj = map.remove("123");
 
 map.fastPut("321", new SomeObject());
 map.fastRemove("321");
+
+Future<SomeObject> putAsyncFuture = map.putAsync("321");
+Future<Void> fastPutAsyncFuture = map.fastPutAsync("321");
+
+map.fastPutAsync("321", new SomeObject());
+map.fastRemoveAsync("321");
 
 redisson.shutdown();
 ```
