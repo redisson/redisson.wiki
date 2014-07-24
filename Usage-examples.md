@@ -13,9 +13,9 @@ Distributed Map example
 Redisson redisson = Redisson.create();
 
 RMap<String, SomeObject> map = redisson.getMap("anyMap");
-map.put("123", new SomeObject());
-map.putIfAbsent("323", new SomeObject());
-map.remove("123");
+SomeObject prevObject = map.put("123", new SomeObject());
+SomeObject currentObject = map.putIfAbsent("323", new SomeObject());
+SomeObject obj = map.remove("123");
 
 map.fastPut("321", new SomeObject());
 map.fastRemove("321");
@@ -113,7 +113,7 @@ topic.addListener(new MessageListener<SomeObject>() {
 
 // in other thread or other JVM
 RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
-topic.publish(new SomeObject());
+long clientsReceivedMessage = topic.publish(new SomeObject());
 
 redisson.shutdown();
 ```
