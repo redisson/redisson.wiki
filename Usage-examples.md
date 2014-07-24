@@ -51,8 +51,8 @@ Redisson redisson = Redisson.create();
 
 RQueue<SomeObject> queue = redisson.getQueue("anyQueue");
 queue.add(new SomeObject());
-queue.peek();
-queue.pool();
+SomeObject obj = queue.peek();
+SomeObject someObj = queue.pool();
 
 redisson.shutdown();
 ```
@@ -62,6 +62,14 @@ Redisson redisson = Redisson.create();
 
 RLock lock = redisson.getLock("anyLock");
 lock.lock();
+...
+lock.unlock();
+
+// Lock time-to-live support
+// releases lock automatically after 10 seconds
+// if unlock method not invoked
+lock.lock(10, TimeUnit.SECONDS);
+...
 lock.unlock();
 
 redisson.shutdown();
