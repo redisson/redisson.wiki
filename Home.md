@@ -6,5 +6,5 @@ Redisson supports follow Redis configurations:
 2. [Master/Slave servers](http://redis.io/topics/replication)
 3. [Single server](http://redis.io/topics/config)
 
-[Configuration examples](https://github.com/mrniko/redisson/wiki/Config-examples)
+[Configuration examples](https://github.com/mrniko/redisson/wiki/Config-examples)  
 [Usage examples](https://github.com/mrniko/redisson/wiki/Usage-examples)
