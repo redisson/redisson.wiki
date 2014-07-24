@@ -1,0 +1,112 @@
+Distributed Object storage example
+```java
+Redisson redisson = Redisson.create();
+
+RBucket<AnyObject> bucket = redisson.getBucket("anyObject");
+bucket.set(new AnyObject());
+AnyObject obj = bucket.get();
+
+redisson.shutdown();
+```
+Distributed Map example
+```java
+Redisson redisson = Redisson.create();
+
+RMap<String, SomeObject> map = redisson.getMap("anyMap");
+map.put("123", new SomeObject());
+map.putIfAbsent("323", new SomeObject());
+map.remove("123");
+
+map.fastPut("321", new SomeObject());
+map.fastRemove("321");
+
+redisson.shutdown();
+```
+Distributed Set example
+```java
+Redisson redisson = Redisson.create();
+
+RSet<SomeObject> set = redisson.getSet("anySet");
+set.add(new SomeObject());
+set.remove(new SomeObject());
+
+set.addAsync(new SomeObject());
+
+redisson.shutdown();
+```
+Distributed List example
+```java
+Redisson redisson = Redisson.create();
+
+RList<SomeObject> list = redisson.getList("anyList");
+list.add(new SomeObject());
+list.get(0);
+list.remove(new SomeObject());
+
+redisson.shutdown();
+```
+Distributed Queue example
+```java
+Redisson redisson = Redisson.create();
+
+RQueue<SomeObject> queue = redisson.getQueue("anyQueue");
+queue.add(new SomeObject());
+queue.peek();
+queue.pool();
+
+redisson.shutdown();
+```
+Distributed Lock example
+```java
+Redisson redisson = Redisson.create();
+
+RLock lock = redisson.getLock("anyLock");
+lock.lock();
+lock.unlock();
+
+redisson.shutdown();
+```
+Distributed AtomicLong example
+```java
+Redisson redisson = Redisson.create();
+
+RAtomicLong atomicLong = redisson.getAtomicLong("anyAtomicLong");
+atomicLong.set(3);
+atomicLong.incrementAndGet();
+atomicLong.get();
+
+redisson.shutdown();
+```
+Distributed CountDownLatch example
+```java
+Redisson redisson = Redisson.create();
+
+RCountDownLatch latch = redisson.getCountDownLatch("anyCountDownLatch");
+latch.trySetCount(1);
+latch.await();
+
+// in other thread or other JVM
+RCountDownLatch latch = redisson.getCountDownLatch("anyCountDownLatch");
+latch.countDown();
+
+redisson.shutdown();
+```
+Distributed Topic example
+```java
+Redisson redisson = Redisson.create();
+
+RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
+topic.addListener(new MessageListener<SomeObject>() {
+
+    public void onMessage(SomeObject message) {
+        ...
+    }
+});
+
+// in other thread or other JVM
+RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
+topic.publish(new SomeObject());
+
+redisson.shutdown();
+```
+
