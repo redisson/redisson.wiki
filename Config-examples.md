@@ -30,7 +30,7 @@ Config config = new Config();
 config.useSentinelConnection()
     .setMasterName("mymaster")
     .addSentinelAddress("127.0.0.1:26389", "127.0.0.1:26379")
-    .addSentinelAddress("127.0.0.1:26319";
+    .addSentinelAddress("127.0.0.1:26319");
 
 Redisson redisson = Redisson.create(config);
 ```
