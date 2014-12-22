@@ -59,7 +59,7 @@ Redisson redisson = Redisson.create();
 RQueue<SomeObject> queue = redisson.getQueue("anyQueue");
 queue.add(new SomeObject());
 SomeObject obj = queue.peek();
-SomeObject someObj = queue.pool();
+SomeObject someObj = queue.poll();
 
 redisson.shutdown();
 ```
