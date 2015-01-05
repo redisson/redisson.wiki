@@ -30,7 +30,6 @@ Sentinel servers connection:
 Config config = new Config();
 config.useSentinelConnection()
     .setMasterName("mymaster")
-    .setLoadBalancer(new RandomLoadBalancer()) // RoundRobinLoadBalancer used by default
     .addSentinelAddress("127.0.0.1:26389", "127.0.0.1:26379")
     .addSentinelAddress("127.0.0.1:26319");
 
