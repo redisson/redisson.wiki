@@ -18,6 +18,7 @@ Master/Slave servers connection:
 Config config = new Config();
 config.useMasterSlaveConnection()
     .setMasterAddress("127.0.0.1:6379")
+    .setLoadBalancer(new RandomLoadBalancer()) // RoundRobinLoadBalancer used by default
     .addSlaveAddress("127.0.0.1:6389", "127.0.0.1:6332", "127.0.0.1:6419")
     .addSlaveAddress("127.0.0.1:6399");
 
@@ -29,6 +30,7 @@ Sentinel servers connection:
 Config config = new Config();
 config.useSentinelConnection()
     .setMasterName("mymaster")
+    .setLoadBalancer(new RandomLoadBalancer()) // RoundRobinLoadBalancer used by default
     .addSentinelAddress("127.0.0.1:26389", "127.0.0.1:26379")
     .addSentinelAddress("127.0.0.1:26319");
 
