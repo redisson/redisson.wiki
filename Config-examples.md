@@ -35,3 +35,14 @@ config.useSentinelConnection()
 
 Redisson redisson = Redisson.create(config);
 ```
+
+Cluster nodes connections:
+```java
+Config config = new Config();
+config.useClusterServers()
+    .setScanInterval(2000) // sets cluster state scan interval
+    .addNodeAddress("127.0.0.1:7000", "127.0.0.1:7001")
+    .addNodeAddress("127.0.0.1:7002");
+
+Redisson redisson = Redisson.create(config);
+```
