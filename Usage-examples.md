@@ -1,4 +1,4 @@
-Distributed Object storage example
+### Distributed Object storage example
 ```java
 Redisson redisson = Redisson.create();
 
@@ -9,7 +9,7 @@ AnyObject obj = bucket.get();
 
 redisson.shutdown();
 ```
-Distributed Map example
+### Distributed Map example
 ```java
 Redisson redisson = Redisson.create();
 
@@ -26,6 +26,18 @@ Future<Void> fastPutAsyncFuture = map.fastPutAsync("321");
 
 map.fastPutAsync("321", new SomeObject());
 map.fastRemoveAsync("321");
+
+redisson.shutdown();
+```
+### Distributed SortedSet example
+```java
+Redisson redisson = Redisson.create();
+
+RSet<SomeObject> set = redisson.getSet("anySet");
+set.add(new SomeObject());
+set.remove(new SomeObject());
+
+set.addAsync(new SomeObject());
 
 redisson.shutdown();
 ```
