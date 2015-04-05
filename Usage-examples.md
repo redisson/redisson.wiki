@@ -76,6 +76,18 @@ SomeObject someObj = queue.poll();
 
 redisson.shutdown();
 ```
+#### Distributed Deque example
+```java
+Redisson redisson = Redisson.create();
+
+RDeque<SomeObject> queue = redisson.getDeque("anyDeque");
+queue.addFirst(new SomeObject());
+queue.addLast(new SomeObject());
+SomeObject obj = queue.removeFirst();
+SomeObject someObj = queue.removeLast();
+
+redisson.shutdown();
+```
 #### Distributed BlockingQueue example
 ```java
 Redisson redisson = Redisson.create();
