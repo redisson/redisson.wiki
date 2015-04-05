@@ -33,11 +33,12 @@ redisson.shutdown();
 ```java
 Redisson redisson = Redisson.create();
 
-RSet<SomeObject> set = redisson.getSet("anySet");
-set.add(new SomeObject());
-set.remove(new SomeObject());
+RSortedSet<SomeObject> set = redisson.getSortedSet("anySet");
+set.add(3);
+set.add(1);
+set.add(2);
 
-set.addAsync(new SomeObject());
+set.addAsync(5);
 
 redisson.shutdown();
 ```
