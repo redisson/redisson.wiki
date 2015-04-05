@@ -76,6 +76,17 @@ SomeObject someObj = queue.poll();
 
 redisson.shutdown();
 ```
+#### Distributed BlockingQueue example
+```java
+Redisson redisson = Redisson.create();
+
+RBlockingQueue<SomeObject> queue = redisson.getBlockingQueue("anyQueue");
+queue.offer(new SomeObject(), 12, TimeUnit.SECONDS);
+SomeObject obj = queue.peek();
+SomeObject someObj = queue.poll();
+
+redisson.shutdown();
+```
 #### Distributed Lock example
 ```java
 Redisson redisson = Redisson.create();
