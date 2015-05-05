@@ -7,8 +7,7 @@ Redisson redisson = Redisson.create();
 ```java
 // connects to single Redis server via Config
 Config config = new Config();
-    config.useSingleServer()
-          .setAddress("127.0.0.1:6379");
+config.useSingleServer().setAddress("127.0.0.1:6379");
 
 Redisson redisson = Redisson.create(config);
 ```
