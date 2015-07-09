@@ -9,6 +9,9 @@ Redisson redisson = Redisson.create();
 Config config = new Config();
 config.useSingleServer().setAddress("127.0.0.1:6379");
 
+//or with database select num = 1
+config.useSingleServer().setAddress("127.0.0.1:6379").setDatabse(1);
+
 Redisson redisson = Redisson.create(config);
 ```
 
