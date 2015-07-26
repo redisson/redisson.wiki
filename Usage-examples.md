@@ -10,6 +10,7 @@
 - [AtomicLong](#atomiclong)
 - [CountDownLatch](#countdownlatch)
 - [Publish subscribe](#publish-subscribe)
+- [Multiple commands batch (commands pipelining)](#multiple-commands-batch-commands-pipelining)
 
 #### Object storage
 ```java
@@ -173,4 +174,4 @@ long clientsReceivedMessage = topic.publish(new SomeObject());
 
 redisson.shutdown();
 ```
-
+#### Multiple commands batch (commands pipelining)
