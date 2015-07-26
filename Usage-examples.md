@@ -220,7 +220,14 @@ Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY,
 #### Misc operations
 ``` java
 long deletedObjects = redisson.delete("obj1", "obj2", "obj3");
+
 long deletedObjectsByPattern = redisson.deleteByPattern("test?");
+
 Queue<String> foundedKeys = redisson.findKeysByPattern("name*object");
+
 Queue<String> keys = redisson.findKeysByPattern("name*object");
+
+redisson.flushdb();
+
+redisson.flushall();
 ```
