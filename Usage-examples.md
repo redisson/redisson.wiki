@@ -225,8 +225,6 @@ long deletedObjectsByPattern = redisson.deleteByPattern("test?");
 
 Queue<String> foundedKeys = redisson.findKeysByPattern("name*object");
 
-Queue<String> keys = redisson.findKeysByPattern("name*object");
-
 redisson.flushdb();
 
 redisson.flushall();
