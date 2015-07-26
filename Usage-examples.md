@@ -1,4 +1,15 @@
 - [Object storage](#object-storage)
+- [Map](#map)
+- [SortedSet](#sorted-set)
+- [Set](#set)
+- [List](#list)
+- [Queue](#queue)
+- [Deque](#deque)
+- [Blocking Queue](#blocking-queue)
+- [Lock](#lock)
+- [AtomicLong](#atomic-long)
+- [CountDownLatch](#count-down-latch)
+- [Publish subscribe](#publish-subscribe)
 
 #### Object storage
 ```java
@@ -11,7 +22,7 @@ AnyObject obj = bucket.get();
 
 redisson.shutdown();
 ```
-#### Distributed Map example
+#### Map
 ```java
 Redisson redisson = Redisson.create();
 
@@ -31,7 +42,7 @@ map.fastRemoveAsync("321");
 
 redisson.shutdown();
 ```
-#### Distributed SortedSet example
+#### SortedSet
 ```java
 Redisson redisson = Redisson.create();
 
@@ -44,7 +55,7 @@ set.addAsync(5);
 
 redisson.shutdown();
 ```
-#### Distributed Set example
+#### Set
 ```java
 Redisson redisson = Redisson.create();
 
@@ -56,7 +67,7 @@ set.addAsync(new SomeObject());
 
 redisson.shutdown();
 ```
-#### Distributed List example
+#### List
 ```java
 Redisson redisson = Redisson.create();
 
@@ -67,7 +78,7 @@ list.remove(new SomeObject());
 
 redisson.shutdown();
 ```
-#### Distributed Queue example
+#### Queue
 ```java
 Redisson redisson = Redisson.create();
 
@@ -78,7 +89,7 @@ SomeObject someObj = queue.poll();
 
 redisson.shutdown();
 ```
-#### Distributed Deque example
+#### Deque
 ```java
 Redisson redisson = Redisson.create();
 
@@ -90,7 +101,7 @@ SomeObject someObj = queue.removeLast();
 
 redisson.shutdown();
 ```
-#### Distributed BlockingQueue example
+#### BlockingQueue
 ```java
 Redisson redisson = Redisson.create();
 
@@ -101,7 +112,7 @@ SomeObject someObj = queue.poll();
 
 redisson.shutdown();
 ```
-#### Distributed Lock example
+#### Lock
 ```java
 Redisson redisson = Redisson.create();
 
@@ -119,7 +130,7 @@ lock.unlock();
 
 redisson.shutdown();
 ```
-#### Distributed AtomicLong example
+#### AtomicLong
 ```java
 Redisson redisson = Redisson.create();
 
@@ -130,7 +141,7 @@ atomicLong.get();
 
 redisson.shutdown();
 ```
-#### Distributed CountDownLatch example
+#### CountDownLatch
 ```java
 Redisson redisson = Redisson.create();
 
@@ -144,7 +155,7 @@ latch.countDown();
 
 redisson.shutdown();
 ```
-#### Distributed Topic example
+#### Publish subscribe
 ```java
 Redisson redisson = Redisson.create();
 
