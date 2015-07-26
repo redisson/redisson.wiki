@@ -1,3 +1,7 @@
+## Contents
+
+- [Object storage](#object-storage)
+
 #### Distributed Object storage example
 ```java
 Redisson redisson = Redisson.create();
