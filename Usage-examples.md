@@ -209,7 +209,7 @@ String r = redisson.getScript().eval(Mode.READ_ONLY,
 
 // do the same using cache
 RScript s = redisson.getScript();
-// load script cache to all redis master instances
+// load script into cache to all redis master instances
 String res = s.scriptLoad("return redis.call('get', 'foo')");
 // res == 282297a0228f48cd3fc6a55de6316f31422f5d17
 
