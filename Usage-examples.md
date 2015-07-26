@@ -201,6 +201,7 @@ batch.getAtomicLongAsync("counter").incrementAndGetAsync();
 List<?> res = batch.execute();
 ```
 #### Scripting
+Lua scripts could be executed. More [details](http://redis.io/commands/eval)
 ```java
 redisson.getBucket("foo").set("bar");
 String r = redisson.getScript().eval(Mode.READ_ONLY, 
