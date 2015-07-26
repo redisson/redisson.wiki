@@ -10,7 +10,9 @@
 - [AtomicLong](#atomiclong)
 - [CountDownLatch](#countdownlatch)
 - [Publish subscribe](#publish-subscribe)
+- [Publish subscribe by pattern](#publish-subscribe-by-pattern)
 - [Multiple commands batch (commands pipelining)](#multiple-commands-batch-commands-pipelining)
+- [Scripting](#scripting)
 
 #### Object storage
 ```java
@@ -174,4 +176,40 @@ long clientsReceivedMessage = topic.publish(new SomeObject());
 
 redisson.shutdown();
 ```
+#### Publish subscribe by pattern
+```java
+// subscribe to all topics by `topic1.*` pattern
+RTopic<Message> topic1 = redisson.getTopicPattern("topic1.*");
+int listenerId = topic1.addListener(new MessageListener<Message>() {
+    @Override
+    public void onMessage(Message msg) {
+         Assert.fail();
+    }
+});
+```
 #### Multiple commands batch (commands pipelining)
+Send multiple commands to the server without waiting for the replies at all, and finally read the replies in a single step.
+```java
+RBatch batch = redisson.createBatch();
+batch.getMap("test").fastPutAsync("1", "2");
+batch.getMap("test").fastPutAsync("2", "3");
+batch.getMap("test").putAsync("2", "5");
+batch.getAtomicLongAsync("counter").incrementAndGetAsync();
+batch.getAtomicLongAsync("counter").incrementAndGetAsync();
+
+List<?> res = batch.execute();
+```
+#### Scripting
+```java
+redisson.getBucket("foo").set("bar");
+String r = redisson.getScript().eval(Mode.READ_ONLY, "return redis.call('get', 'foo')", RScript.ReturnType.VALUE);
+
+// do the same using cache
+RScript s = redisson.getScript();
+// load script cache to all redis master instances
+String res = s.scriptLoad("return redis.call('get', 'foo')");
+// res == 282297a0228f48cd3fc6a55de6316f31422f5d17
+
+// call script by sha digest
+Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY, "282297a0228f48cd3fc6a55de6316f31422f5d17", RScript.ReturnType.VALUE, Collections.emptyList());
+```
