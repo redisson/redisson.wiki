@@ -1,5 +1,3 @@
-## Contents
-
 - [Object storage](#object-storage)
 
 #### Object storage
