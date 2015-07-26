@@ -1,6 +1,6 @@
 - [Object storage](#object-storage)
 - [Map](#map)
-- [SortedSet](#sorted-set)
+- [SortedSet](#sortedset)
 - [Set](#set)
 - [List](#list)
 - [Queue](#queue)
