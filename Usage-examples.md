@@ -13,6 +13,7 @@
 - [Publish subscribe by pattern](#publish-subscribe-by-pattern)
 - [Multiple commands batch (commands pipelining)](#multiple-commands-batch-commands-pipelining)
 - [Scripting](#scripting)
+- [Misc operations](#misc-operations)
 
 #### Object storage
 ```java
@@ -215,4 +216,11 @@ String res = s.scriptLoad("return redis.call('get', 'foo')");
 Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY, 
    "282297a0228f48cd3fc6a55de6316f31422f5d17", 
    RScript.ReturnType.VALUE, Collections.emptyList());
+```
+#### Misc operations
+``` java
+long deletedObjects = redisson.delete("obj1", "obj2", "obj3");
+long deletedObjectsByPattern = redisson.deleteByPattern("test?");
+Queue<String> foundedKeys = redisson.findKeysByPattern("name*object");
+Queue<String> keys = redisson.findKeysByPattern("name*object");
 ```
