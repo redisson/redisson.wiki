@@ -7,8 +7,8 @@
 - [Deque](#deque)
 - [Blocking Queue](#blocking-queue)
 - [Lock](#lock)
-- [AtomicLong](#atomic-long)
-- [CountDownLatch](#count-down-latch)
+- [AtomicLong](#atomiclong)
+- [CountDownLatch](#countdownlatch)
 - [Publish subscribe](#publish-subscribe)
 
 #### Object storage
@@ -101,7 +101,7 @@ SomeObject someObj = queue.removeLast();
 
 redisson.shutdown();
 ```
-#### BlockingQueue
+#### Blocking Queue
 ```java
 Redisson redisson = Redisson.create();
 
