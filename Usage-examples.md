@@ -202,7 +202,8 @@ List<?> res = batch.execute();
 #### Scripting
 ```java
 redisson.getBucket("foo").set("bar");
-String r = redisson.getScript().eval(Mode.READ_ONLY, "return redis.call('get', 'foo')", RScript.ReturnType.VALUE);
+String r = redisson.getScript().eval(Mode.READ_ONLY, 
+   "return redis.call('get', 'foo')", RScript.ReturnType.VALUE);
 
 // do the same using cache
 RScript s = redisson.getScript();
@@ -211,5 +212,7 @@ String res = s.scriptLoad("return redis.call('get', 'foo')");
 // res == 282297a0228f48cd3fc6a55de6316f31422f5d17
 
 // call script by sha digest
-Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY, "282297a0228f48cd3fc6a55de6316f31422f5d17", RScript.ReturnType.VALUE, Collections.emptyList());
+Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY, 
+   "282297a0228f48cd3fc6a55de6316f31422f5d17", 
+   RScript.ReturnType.VALUE, Collections.emptyList());
 ```
