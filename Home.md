@@ -1,5 +1,3 @@
-Redisson provides a distributed and scalable Java data structures (Set, SortedSet, Map, ConcurrentMap, List, Queue, Deque, Lock, AtomicLong, CountDownLatch, Publish / Subscribe, HyperLogLog) on top of Redis server.
-
 Redisson supports follow Redis configurations:
 
 1. [Cluster](http://redis.io/topics/cluster-tutorial)
