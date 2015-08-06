@@ -49,6 +49,7 @@ map.fastRemoveAsync("321");
 redisson.shutdown();
 ```
 #### SortedSet
+Implements [RSortedSet](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSortedSet.java) and [SortedSet](http://docs.oracle.com/javase/7/docs/api/java/util/SortedSet.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
