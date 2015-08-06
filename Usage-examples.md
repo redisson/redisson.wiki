@@ -16,6 +16,7 @@
 - [Misc operations](#misc-operations)
 
 #### Object storage
+Implements [RBucket](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucket.java) and [RBucketAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucketAsync.java) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -27,6 +28,7 @@ AnyObject obj = bucket.get();
 redisson.shutdown();
 ```
 #### Map
+Implements [RMap](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RMap.java), [RMapAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RMapAsync.java) and [ConcurrentMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentMap.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
