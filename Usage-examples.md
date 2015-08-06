@@ -63,6 +63,7 @@ set.addAsync(5);
 redisson.shutdown();
 ```
 #### Set
+Implements [RSet](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSet.java), [RSetAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSetAsync.java) and [Set](http://docs.oracle.com/javase/7/docs/api/java/util/Set.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -75,6 +76,7 @@ set.addAsync(new SomeObject());
 redisson.shutdown();
 ```
 #### List
+Implements [RList](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RList.java), [RListAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RListAsync.java) and [List](http://docs.oracle.com/javase/7/docs/api/java/util/List.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -86,6 +88,7 @@ list.remove(new SomeObject());
 redisson.shutdown();
 ```
 #### Queue
+Implements [RQueue](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RQueue.java), [RQueueAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RQueueAsync.java) and [Queue](http://docs.oracle.com/javase/7/docs/api/java/util/Queue.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -97,6 +100,7 @@ SomeObject someObj = queue.poll();
 redisson.shutdown();
 ```
 #### Deque
+Implements [RDeque](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RDeque.java), [RDequeAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RDequeAsync.java) and [Deque](http://docs.oracle.com/javase/7/docs/api/java/util/Deque.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
