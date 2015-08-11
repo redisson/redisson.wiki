@@ -113,6 +113,7 @@ SomeObject someObj = queue.removeLast();
 redisson.shutdown();
 ```
 #### Blocking Queue
+Implements [RBlockingQueue](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBlockingQueue.java), [RBlockingQueueAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBlockingQueueAsync.java) and [BlockingQueue](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/BlockingQueue.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -124,6 +125,7 @@ SomeObject someObj = queue.poll();
 redisson.shutdown();
 ```
 #### Lock
+Implements [RLock](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RLock.java) and [Lock](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Lock.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -142,6 +144,7 @@ lock.unlock();
 redisson.shutdown();
 ```
 #### AtomicLong
+Implements [RAtomicLong](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RAtomicLong.java) and [RAtomicLongAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RAtomicLongAsync.java) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -153,6 +156,7 @@ atomicLong.get();
 redisson.shutdown();
 ```
 #### CountDownLatch
+Implements [RCountDownLatch](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RCountDownLatch.java) interface
 ```java
 Redisson redisson = Redisson.create();
 
@@ -167,13 +171,14 @@ latch.countDown();
 redisson.shutdown();
 ```
 #### Publish subscribe
+Implements [RTopic](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RTopic.java) and [RTopicAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RTopicAsync.java) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
 RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
 topic.addListener(new MessageListener<SomeObject>() {
 
-    public void onMessage(SomeObject message) {
+    public void onMessage(String channel, SomeObject message) {
         ...
     }
 });
@@ -185,18 +190,19 @@ long clientsReceivedMessage = topic.publish(new SomeObject());
 redisson.shutdown();
 ```
 #### Publish subscribe by pattern
+Implements [RPatternTopic](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RPatternTopic.java) and [RPatternTopicAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RPatternTopicAsync.java) interfaces
 ```java
 // subscribe to all topics by `topic1.*` pattern
-RTopic<Message> topic1 = redisson.getTopicPattern("topic1.*");
-int listenerId = topic1.addListener(new MessageListener<Message>() {
+RPatternTopicAsync<Message> topic1 = redisson.getTopicPattern("topic1.*");
+int listenerId = topic1.addListener(new PatternMessageListener<Message>() {
     @Override
-    public void onMessage(Message msg) {
+    public void onMessage(String pattern, String channel, Message msg) {
          Assert.fail();
     }
 });
 ```
 #### Multiple commands batch (commands pipelining)
-Send multiple commands to the server without waiting for the replies at all, and finally read the replies in a single step.
+Send multiple commands to the server without waiting for the replies at all, and finally read the replies in a single step. Implements [RBatch](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBatch.java) interface
 ```java
 RBatch batch = redisson.createBatch();
 batch.getMap("test").fastPutAsync("1", "2");
@@ -208,7 +214,8 @@ batch.getAtomicLongAsync("counter").incrementAndGetAsync();
 List<?> res = batch.execute();
 ```
 #### Scripting
-Lua scripts could be executed. More [details](http://redis.io/commands/eval)
+Lua scripts could be executed. More [details](http://redis.io/commands/eval).  
+Implements [RScript](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RScript.java) and [RScriptAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RScriptAsync.java) interfaces
 ```java
 redisson.getBucket("foo").set("bar");
 String r = redisson.getScript().eval(Mode.READ_ONLY, 
