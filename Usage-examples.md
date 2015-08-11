@@ -13,6 +13,7 @@
 - [Publish subscribe by pattern](#publish-subscribe-by-pattern)
 - [Multiple commands batch (commands pipelining)](#multiple-commands-batch-commands-pipelining)
 - [Scripting](#scripting)
+- [Low level Redis client](#low-level-redis-client)
 - [Misc operations](#misc-operations)
 
 #### Object storage
@@ -231,6 +232,27 @@ String res = s.scriptLoad("return redis.call('get', 'foo')");
 Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY, 
    "282297a0228f48cd3fc6a55de6316f31422f5d17", 
    RScript.ReturnType.VALUE, Collections.emptyList());
+```
+#### Low level Redis client
+Redisson uses high-perfomance async and lock-free Redis client. You may use it if you want to do something not yet implemented by Redisson. It support both async and sync modes. Here is [all commands](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/client/protocol/RedisCommands.java) for client. But you may create any other command with `RedisCommand` object.
+``` java
+RedisClient c = new RedisClient("localhost", 6379);
+RedisConnection conn = c.connect();
+//or 
+Future<RedisConnection> connFuture = c.connectAsync();
+
+conn.sync(StringCodec.INSTANCE, RedisCommands.SET, "test", 0);
+conn.async(StringCodec.INSTANCE, RedisCommands.GET, "test");
+
+conn.sync(RedisCommands.PING);
+
+conn.close()
+// or
+conn.closeAsync()
+
+client.shutdown();
+// or
+client.shutdownAsync();
 ```
 #### Misc operations
 ``` java
