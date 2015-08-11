@@ -236,10 +236,10 @@ Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY,
 #### Low level Redis client
 Redisson uses high-perfomance async and lock-free Redis client. You may use it if you want to do something not yet implemented by Redisson. It support both async and sync modes. Here is [all commands](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/client/protocol/RedisCommands.java) for client. But you may create any other command with `RedisCommand` object.
 ``` java
-RedisClient c = new RedisClient("localhost", 6379);
-RedisConnection conn = c.connect();
+RedisClient client = new RedisClient("localhost", 6379);
+RedisConnection conn = client.connect();
 //or 
-Future<RedisConnection> connFuture = c.connectAsync();
+Future<RedisConnection> connFuture = client.connectAsync();
 
 conn.sync(StringCodec.INSTANCE, RedisCommands.SET, "test", 0);
 conn.async(StringCodec.INSTANCE, RedisCommands.GET, "test");
