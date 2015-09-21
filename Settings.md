@@ -2,6 +2,7 @@
 
 ####codec
 Redis key/value codec. There are few implementations:  
+
 `org.redisson.codec.JsonJacksonCodec` used by default  
 `org.redisson.codec.KryoCodec`  
 `org.redisson.codec.SerializationCodec`  
