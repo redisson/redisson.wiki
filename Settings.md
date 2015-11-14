@@ -1,7 +1,7 @@
 ###Basic settings
 
 ####codec
-Redis data codec. There are few implementations:  
+Redis data codec. Implementations:  
 
 `org.redisson.codec.JsonJacksonCodec` - [Jackson JSON](https://github.com/FasterXML/jackson) codec used by default  
 `org.redisson.codec.CborJacksonCodec` - [CBOR](http://cbor.io/) binary json codec  
