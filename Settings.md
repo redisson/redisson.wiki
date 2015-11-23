@@ -55,6 +55,43 @@ Default value: `true`
 
 Whether to use cluster slave nodes for read-operations. `true` if so.
 
+#####loadBalancer
+
+#####slaveSubscriptionConnectionMinimumIdleSize
+
+#####slaveSubscriptionConnectionPoolSize
+
+#####slaveConnectionMinimumIdleSize
+
+#####slaveConnectionPoolSize
+
+#####masterConnectionMinimumIdleSize
+
+#####masterConnectionPoolSize
+
+#####idleConnectionTimeout
+
+#####connectTimeout
+
+#####timeout
+
+#####retryAttempts
+
+#####retryInterval
+
+#####reconnectionTimeout
+
+#####failedAttempts
+
+#####database
+
+#####password
+
+#####subscriptionsPerConnection
+
+#####clientName
+
+
 ###useElasticacheServers
 returns `ElasticacheServersConfig` object
 
@@ -69,6 +106,44 @@ Add Redis cluster node address in `host:port` format. Multiple nodes at once cou
 Default value: `1000`
 
 Elasticache node scan interval in milliseconds.
+
+
+#####loadBalancer
+
+#####slaveSubscriptionConnectionMinimumIdleSize
+
+#####slaveSubscriptionConnectionPoolSize
+
+#####slaveConnectionMinimumIdleSize
+
+#####slaveConnectionPoolSize
+
+#####masterConnectionMinimumIdleSize
+
+#####masterConnectionPoolSize
+
+#####idleConnectionTimeout
+
+#####connectTimeout
+
+#####timeout
+
+#####retryAttempts
+
+#####retryInterval
+
+#####reconnectionTimeout
+
+#####failedAttempts
+
+#####database
+
+#####password
+
+#####subscriptionsPerConnection
+
+#####clientName
+
 
 ###useSingleServer
 returns `SingleServerConfig` object
@@ -110,6 +185,43 @@ Default value: `5000`
 
 DNS change monitoring interval.
 
+
+#####loadBalancer
+
+#####slaveSubscriptionConnectionMinimumIdleSize
+
+#####slaveSubscriptionConnectionPoolSize
+
+#####slaveConnectionMinimumIdleSize
+
+#####slaveConnectionPoolSize
+
+#####masterConnectionMinimumIdleSize
+
+#####masterConnectionPoolSize
+
+#####idleConnectionTimeout
+
+#####connectTimeout
+
+#####timeout
+
+#####retryAttempts
+
+#####retryInterval
+
+#####reconnectionTimeout
+
+#####failedAttempts
+
+#####database
+
+#####password
+
+#####subscriptionsPerConnection
+
+#####clientName
+
 ###useSentinelConnection
 returns `SentinelServersConfig` object
 
@@ -123,6 +235,44 @@ Master server name used by Redis Sentinel servers and master change monitoring t
 
 #####addSentinelAddress
 Add Redis Sentinel node address in `host:port` format. Multiple nodes at once could be added.
+
+
+#####loadBalancer
+
+#####slaveSubscriptionConnectionMinimumIdleSize
+
+#####slaveSubscriptionConnectionPoolSize
+
+#####slaveConnectionMinimumIdleSize
+
+#####slaveConnectionPoolSize
+
+#####masterConnectionMinimumIdleSize
+
+#####masterConnectionPoolSize
+
+#####idleConnectionTimeout
+
+#####connectTimeout
+
+#####timeout
+
+#####retryAttempts
+
+#####retryInterval
+
+#####reconnectionTimeout
+
+#####failedAttempts
+
+#####database
+
+#####password
+
+#####subscriptionsPerConnection
+
+#####clientName
+
 
 ###useMasterSlaveConnection
 
@@ -139,3 +289,39 @@ Redis master node address in `host:port` format.
 #####addSlaveAddress
 Add Redis slave node address in `host:port` format. Multiple nodes at once could be added.
 
+
+#####loadBalancer
+
+#####slaveSubscriptionConnectionMinimumIdleSize
+
+#####slaveSubscriptionConnectionPoolSize
+
+#####slaveConnectionMinimumIdleSize
+
+#####slaveConnectionPoolSize
+
+#####masterConnectionMinimumIdleSize
+
+#####masterConnectionPoolSize
+
+#####idleConnectionTimeout
+
+#####connectTimeout
+
+#####timeout
+
+#####retryAttempts
+
+#####retryInterval
+
+#####reconnectionTimeout
+
+#####failedAttempts
+
+#####database
+
+#####password
+
+#####subscriptionsPerConnection
+
+#####clientName
