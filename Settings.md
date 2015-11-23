@@ -1,4 +1,6 @@
-####codec
+##Basic settings
+
+###codec
 Default value: `org.redisson.codec.JsonJacksonCodec`  
 
 Redis data codec. Used during read and write Redis data. Several implementations are available:  
@@ -16,30 +18,59 @@ Codec class name| Description
 `org.redisson.client.codec.StringCodec`| simple String codec  
 `org.redisson.client.codec.LongCodec`| simple Long codec  
 
-####threads
+###threads
 Default value: `current_processors_amount * 2`
 
 Threads amount shared between all redis node clients.
 
-####useLinuxNativeEpoll
+###useLinuxNativeEpoll
 Default value: `false`
 
 Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
-####useClusterServers
-Used in cluster environment. Read more about how to configure Redis cluster [here](http://redis.io/topics/cluster-tutorial). 
+
+
+
+##Redisson supports __five__ modes of Redis configuration:
+
+###useClusterServers
+returns `ClusterServersConfig` object
+
+Configuration for Redis cluster. Read more about how to configure Redis cluster [here](http://redis.io/topics/cluster-tutorial). 
+
+####`ClusterServersConfig` settings
 
 #####addNodeAddress
+Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
 
-#####setScanInterval
+#####scanInterval
+Default value: `1000`
 
-#####setReadFromSlaves
+Redis cluster scan interval in milliseconds.
 
-####useElasticacheServers
+#####readFromSlaves
+Default value: `true`
 
-####useSingleServer
+Whether to use cluster slave nodes for read-operations. `true` if so.
 
-####useSentinelConnection
+###useElasticacheServers
+returns `ElasticacheServersConfig` object
 
-####useMasterSlaveConnection
+Configuration for an [AWS ElastiCache](https://aws.amazon.com/ru/elasticache/) replication group. A replication group is composed of a single master endpoint and multiple read slaves.
+
+####`ElasticacheServersConfig` settings
+
+#####addNodeAddress
+Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
+
+#####scanInterval
+Default value: `1000`
+
+Elasticache node scan interval in milliseconds.
+
+###useSingleServer
+
+###useSentinelConnection
+
+###useMasterSlaveConnection
