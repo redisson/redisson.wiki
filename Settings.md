@@ -35,6 +35,7 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 ##Five modes of Redis configuration:
 
 ###useClusterServers
+
 returns `ClusterServersConfig` object
 
 Configuration for Redis cluster. Read more about how to configure Redis cluster [here](http://redis.io/topics/cluster-tutorial). 
@@ -110,5 +111,17 @@ Default value: `5000`
 DNS change monitoring interval.
 
 ###useSentinelConnection
+returns `SentinelServersConfig` object
+
+Configuration for Redis Sentinel servers. Read more about how to configure Redis Sentinel servers [here](http://redis.io/topics/sentinel). 
+
+####`SingleServerConfig` settings
+
+#####masterName
+
+Master server name used by Redis Sentinel servers and master change monitoring task.
+
+#####addSentinelAddress
+Add Redis Sentinel node address in `host:port` format. Multiple nodes at once could be added.
 
 ###useMasterSlaveConnection
