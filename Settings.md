@@ -1,6 +1,3 @@
-Basic settings
-===
-
 ####codec
 Default value: `org.redisson.codec.JsonJacksonCodec`  
 
