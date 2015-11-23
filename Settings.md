@@ -125,3 +125,17 @@ Master server name used by Redis Sentinel servers and master change monitoring t
 Add Redis Sentinel node address in `host:port` format. Multiple nodes at once could be added.
 
 ###useMasterSlaveConnection
+
+returns `MasterSlaveServersConfig` object
+
+Configuration for Redis master/slave servers. Read more about how to configure Redis master/slave servers [here](http://redis.io/topics/replication). 
+
+####`MasterSlaveServersConfig` settings
+
+#####masterAddress
+
+Redis master node address in `host:port` format.
+
+#####addSlaveAddress
+Add Redis slave node address in `host:port` format. Multiple nodes at once could be added.
+
