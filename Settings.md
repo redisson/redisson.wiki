@@ -70,6 +70,44 @@ Default value: `1000`
 Elasticache node scan interval in milliseconds.
 
 ###useSingleServer
+returns `SingleServerConfig` object
+
+Configuration for single Redis server.
+
+####`SingleServerConfig` settings
+
+#####address
+Redis server address in `host:port` format.
+
+#####subscriptionConnectionMinimumIdleSize
+Default value: `1`
+
+Minimum idle Redis subscription connection amount.
+
+#####subscriptionConnectionPoolSize
+Default value: `25`
+
+Redis subscription connection maximum pool size.
+
+#####connectionMinimumIdleSize
+Default value: `5`
+
+Minimum idle Redis connection amount.
+
+#####connectionPoolSize
+Default value: `100`
+
+Redis connection maximum pool size.
+
+#####dnsMonitoring
+Default value: `false`
+
+If `true` server address will be monitored for changes in DNS.
+
+#####dnsMonitoringInterval
+Default value: `5000`
+
+DNS change monitoring interval.
 
 ###useSentinelConnection
 
