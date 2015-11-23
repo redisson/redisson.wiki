@@ -1,28 +1,43 @@
-###Basic settings
+Basic settings
+===
 
 ####codec
-Redis data codec. Implementations:  
+Default value: `org.redisson.codec.JsonJacksonCodec`  
 
-`org.redisson.codec.JsonJacksonCodec` - [Jackson JSON](https://github.com/FasterXML/jackson) codec used by default  
-`org.redisson.codec.CborJacksonCodec` - [CBOR](http://cbor.io/) binary json codec  
-`org.redisson.codec.MsgPackJacksonCodec` - [MsgPack](http://msgpack.org/) binary json codec  
-`org.redisson.codec.KryoCodec` - [Kryo](https://github.com/EsotericSoftware/kryo) binary codec  
-`org.redisson.codec.SerializationCodec` - JDK Serialization codec  
-`org.redisson.codec.FstCodec` - [FST](https://github.com/RuedigerMoeller/fast-serialization) up to 10 times faster and 100% JDK Serialization compatible codec  
-`org.redisson.codec.LZ4Codec` - [LZ4](https://github.com/jpountz/lz4-java) compression codec  
-`org.redisson.codec.SnappyCodec` - [Snappy](https://github.com/xerial/snappy-java) compression codec  
+Redis data codec. Used during read and write Redis data. Several implementations are available:  
 
-`org.redisson.client.codec.StringCodec` - simple String codec  
-`org.redisson.client.codec.LongCodec` - simple Long codec  
+Codec class name| Description
+--- | --- | ---
+`org.redisson.codec.JsonJacksonCodec`| [Jackson JSON](https://github.com/FasterXML/jackson) codec
+`org.redisson.codec.CborJacksonCodec`| [CBOR](http://cbor.io/) binary json codec  
+`org.redisson.codec.MsgPackJacksonCodec`| [MsgPack](http://msgpack.org/) binary json codec  
+`org.redisson.codec.KryoCodec`| [Kryo](https://github.com/EsotericSoftware/kryo) binary codec  
+`org.redisson.codec.SerializationCodec`| JDK Serialization codec  
+`org.redisson.codec.FstCodec`| [FST](https://github.com/RuedigerMoeller/fast-serialization) up to 10 times faster and 100% JDK Serialization compatible codec  
+`org.redisson.codec.LZ4Codec`| [LZ4](https://github.com/jpountz/lz4-java) compression codec  
+`org.redisson.codec.SnappyCodec`| [Snappy](https://github.com/xerial/snappy-java) compression codec  
+`org.redisson.client.codec.StringCodec`| simple String codec  
+`org.redisson.client.codec.LongCodec`| simple Long codec  
 
 ####threads
-Threads amount shared between all redis node clients
+Default value: `current_processors_amount * 2`
+
+Threads amount shared between all redis node clients.
 
 ####useLinuxNativeEpoll
+Default value: `false`
 
-###Connection modes
+Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
+<b>netty-transport-native-epoll</b> library should be included in classpath.
 
 ####useClusterServers
+Used in cluster environment. Read more about how to configure Redis cluster [here](http://redis.io/topics/cluster-tutorial). 
+
+#####addNodeAddress
+
+#####setScanInterval
+
+#####setReadFromSlaves
 
 ####useElasticacheServers
 
