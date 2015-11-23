@@ -32,7 +32,7 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 
 
 
-##Redisson supports __five__ modes of Redis configuration:
+##Five modes of Redis configuration:
 
 ###useClusterServers
 returns `ClusterServersConfig` object
