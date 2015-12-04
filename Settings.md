@@ -339,7 +339,7 @@ Default value: `null`
 
 Name of client connection
 
-###useSentinelConnection
+###useSentinelServers
 returns `SentinelServersConfig` object
 
 Configuration for Redis Sentinel servers. Read more about how to configure Redis Sentinel servers [here](http://redis.io/topics/sentinel). 
@@ -429,7 +429,7 @@ Default value: `null`
 
 Name of client connection
 
-###useMasterSlaveConnection
+###useMasterSlaveServers
 
 returns `MasterSlaveServersConfig` object
 
