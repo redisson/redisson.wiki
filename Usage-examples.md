@@ -1,3 +1,4 @@
+- [Future object with listeners](#future-object-with-listeners)
 - [Object storage](#object-storage)
 - [Map](#map)
 - [SortedSet](#sortedset)
@@ -15,6 +16,25 @@
 - [Scripting](#scripting)
 - [Low level Redis client](#low-level-redis-client)
 - [Misc operations](#misc-operations)
+
+#### Future object with listeners
+Almost each Redisson object has an Async interface. Every async-method returns extended Future object with ability to add listeners. Thanks to this feature you can execute commands in fully non-blocking way.
+```java
+RMap<SomeKey, MyObject> bucket = redisson.getBucket("myMap");
+Future<MyObject> future = bucket.getAsync(new SomeKey());
+future.addListener(new FutureListener<MyObject>() {
+    @Override
+    public void operationComplete(Future<MyObject> future) throws Exception {
+         if (future.isSuccess()) {
+             // all is OK
+         } else {
+            // got error
+            future.cause()
+         }
+    }
+});
+
+```
 
 #### Object storage
 Implements [RBucket](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucket.java) and [RBucketAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucketAsync.java) interfaces
