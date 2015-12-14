@@ -280,7 +280,7 @@ long deletedObjects = redisson.delete("obj1", "obj2", "obj3");
 
 long deletedObjectsByPattern = redisson.deleteByPattern("test?");
 
-Queue<String> foundKeys = redisson.findKeysByPattern("name*object");
+Queue<String> foundKeys = redisson.getKeys().findKeysByPattern("name*object");
 
 redisson.flushdb();
 
