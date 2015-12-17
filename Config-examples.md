@@ -18,7 +18,7 @@ Redisson redisson = Redisson.create(config);
 Master/Slave servers connection:
 ```java
 Config config = new Config();
-config.useMasterSlaveConnection()
+config.useMasterSlaveServers()
     .setMasterAddress("127.0.0.1:6379")
     .setLoadBalancer(new RandomLoadBalancer()) // RoundRobinLoadBalancer used by default
     .addSlaveAddress("127.0.0.1:6389", "127.0.0.1:6332", "127.0.0.1:6419")
@@ -30,7 +30,7 @@ Redisson redisson = Redisson.create(config);
 Sentinel servers connection:
 ```java
 Config config = new Config();
-config.useSentinelConnection()
+config.useSentinelServers()
     .setMasterName("mymaster")
     .addSentinelAddress("127.0.0.1:26389", "127.0.0.1:26379")
     .addSentinelAddress("127.0.0.1:26319");
@@ -43,6 +43,18 @@ Cluster nodes connections:
 Config config = new Config();
 config.useClusterServers()
     .setScanInterval(2000) // sets cluster state scan interval
+    .addNodeAddress("127.0.0.1:7000", "127.0.0.1:7001")
+    .addNodeAddress("127.0.0.1:7002");
+
+Redisson redisson = Redisson.create(config);
+```
+
+
+AWS ElastiCache nodes connections:
+```java
+Config config = new Config();
+config.useElasticacheServers()
+    .setScanInterval(2000) // set master node change scan interval
     .addNodeAddress("127.0.0.1:7000", "127.0.0.1:7001")
     .addNodeAddress("127.0.0.1:7002");
 
