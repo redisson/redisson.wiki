@@ -8,6 +8,7 @@
 - [Queue](#queue)
 - [Deque](#deque)
 - [Blocking Queue](#blocking-queue)
+- [Blocking Deque](#blocking-deque)
 - [Lock](#lock)
 - [AtomicLong](#atomiclong)
 - [CountDownLatch](#countdownlatch)
@@ -146,7 +147,6 @@ SomeObject someObj = queue.removeLast();
 redisson.shutdown();
 ```
 #### Blocking Queue
-Implements [RBlockingQueue](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBlockingQueue.java), [RBlockingQueueAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBlockingQueueAsync.java) and [BlockingQueue](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/BlockingQueue.html) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
@@ -157,6 +157,19 @@ SomeObject someObj = queue.poll();
 
 redisson.shutdown();
 ```
+#### Blocking Deque
+```java
+Redisson redisson = Redisson.create();
+
+RBlockingDeque<Integer> deque = redisson.getBlockingDeque("anyDeque");
+deque.putFirst(1);
+deque.putLast(2);
+Integer firstValue = queue.pollFirst();
+Integer lastValue = queue.pollFirst();
+
+redisson.shutdown();
+```
+
 #### Lock
 Implements [RLock](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RLock.java) and [Lock](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Lock.html) interfaces
 ```java
