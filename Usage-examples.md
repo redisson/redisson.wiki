@@ -3,6 +3,7 @@
 - [Object storage](#object-storage)
 - [Map](#map)
 - [SortedSet](#sortedset)
+- [ScoredSortedSet](#scoredsortedset)
 - [Set](#set)
 - [List](#list)
 - [Queue](#queue)
@@ -83,19 +84,35 @@ map.fastRemoveAsync("321");
 redisson.shutdown();
 ```
 #### SortedSet
-Implements [RSortedSet](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSortedSet.java) and [SortedSet](http://docs.oracle.com/javase/7/docs/api/java/util/SortedSet.html) interfaces
+Set collection uses comparator to sort elements and keep uniqueness.
 ```java
-Redisson redisson = Redisson.create();
-
 RSortedSet<Integer> set = redisson.getSortedSet("anySet");
+set.trySetComparator(new MyComparator()); // set object comparator
 set.add(3);
 set.add(1);
 set.add(2);
 
+set.removeAsync(0);
 set.addAsync(5);
-
-redisson.shutdown();
 ```
+#### ScoredSortedSet
+Set collection sorts elements by score defined during element insertion. Keeps elements uniqueness via element state comparison.
+
+```java
+RScoredSortedSet<SomeObject> set = redisson.getScoredSortedSet("simple");
+
+set.add(0.13, new SomeObject(a, b));
+set.addAsync(0.251, new SomeObject(c, d));
+set.add(0.302, new SomeObject(g, d));
+
+set.pollFirst();
+set.pollLast();
+
+int index = set.rank(new SomeObject(g, d)); // get element index
+Double score = set.getScore(new SomeObject(g, d)); // get element score
+
+```
+
 #### Set
 Implements [RSet](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSet.java), [RSetAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSetAsync.java) and [Set](http://docs.oracle.com/javase/7/docs/api/java/util/Set.html) interfaces
 ```java
