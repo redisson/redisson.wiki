@@ -45,7 +45,7 @@ RMapReactive map = redisson.getMap('mymap');
 RSetReactive set = redisson.getSet('set');
 RQueueReactive queue = redisson.getQueue('queue');
 ...
-\\ and so on
+// and so on
 ```
 
 #### Object storage
