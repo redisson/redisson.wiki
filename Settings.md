@@ -34,7 +34,7 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 
 ##Five modes of Redis configuration:
 
-###useClusterServers
+###1. useClusterServers
 
 returns `ClusterServersConfig` object
 
@@ -135,7 +135,7 @@ Name of client connection
 #####clientName
 
 
-###useElasticacheServers
+###2. useElasticacheServers
 returns `ElasticacheServersConfig` object
 
 Configuration for an [AWS ElastiCache](https://aws.amazon.com/ru/elasticache/) replication group. A replication group is composed of a single master endpoint and multiple read slaves.
@@ -224,7 +224,7 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
-###useSingleServer
+###3. useSingleServer
 returns `SingleServerConfig` object
 
 Configuration for single Redis server.
@@ -339,7 +339,7 @@ Default value: `null`
 
 Name of client connection
 
-###useSentinelServers
+###4. useSentinelServers
 returns `SentinelServersConfig` object
 
 Configuration for Redis Sentinel servers. Read more about how to configure Redis Sentinel servers [here](http://redis.io/topics/sentinel). 
@@ -429,7 +429,7 @@ Default value: `null`
 
 Name of client connection
 
-###useMasterSlaveServers
+###5. useMasterSlaveServers
 
 returns `MasterSlaveServersConfig` object
 
