@@ -1,4 +1,5 @@
 - [Future object with listeners](#future-object-with-listeners)
+- [Reactive Streams](#reactive-streams)
 - [Object storage](#object-storage)
 - [Map](#map)
 - [SortedSet](#sortedset)
@@ -34,6 +35,17 @@ future.addListener(new FutureListener<MyObject>() {
     }
 });
 
+```
+
+#### Reactive streams
+To use reactive streams you need to get `RedissonReactiveClient` instance. This interface exposes almost the same Redisson objects as `RedissonClient` do, but with Reactive interfaces.
+```java
+RedissonReactiveClient redisson = Redisson.createReactive();
+RMapReactive map = redisson.getMap('mymap');
+RSetReactive set = redisson.getSet('set');
+RQueueReactive queue = redisson.getQueue('queue');
+...
+\\ and so on
 ```
 
 #### Object storage
