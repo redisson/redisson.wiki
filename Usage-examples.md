@@ -165,7 +165,7 @@ RBlockingDeque<Integer> deque = redisson.getBlockingDeque("anyDeque");
 deque.putFirst(1);
 deque.putLast(2);
 Integer firstValue = queue.takeFirst();
-Integer lastValue = queue.takeFirst();
+Integer lastValue = queue.takeLast();
 
 redisson.shutdown();
 ```
