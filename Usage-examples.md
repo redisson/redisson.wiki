@@ -4,6 +4,7 @@
 - [Map](#map)
 - [SortedSet](#sortedset)
 - [ScoredSortedSet](#scoredsortedset)
+- [LexSortedSet](#lexsortedset)
 - [Set](#set)
 - [List](#list)
 - [Queue](#queue)
@@ -12,6 +13,7 @@
 - [Blocking Deque](#blocking-deque)
 - [Lock](#lock)
 - [ReadWriteLock](#readwritelock)
+- [Semaphore](#semaphore)
 - [AtomicLong](#atomiclong)
 - [CountDownLatch](#countdownlatch)
 - [Publish subscribe](#publish-subscribe)
@@ -211,7 +213,7 @@ lock.unlock();
 #### ReadWriteLock
 Reentrant ReadWriteLock with ttl support. Many ReadLock owners and only one WriteLock owner are allowed.
 ```java
-RReadWriteLock rwlock = redisson.getLock("anyLock");
+RReadWriteLock rwlock = redisson.getLock("anyRWLock");
 // Most familiar locking method
 rwlock.readLock().lock();
 // or
@@ -231,17 +233,23 @@ boolean res = rwlock.writeLock().tryLock(100, 10, TimeUnit.SECONDS);
 ...
 lock.unlock();
 ```
+#### Semaphore
+```java
+RSemaphore semaphore = redisson.getSemaphore("semaphore");
+semaphore.acquire();
+semaphore.acquire(23);
+semaphore.tryAcquire();
+semaphore.tryAcquire(23, TimeUnit.SECONDS);
+semaphore.release(10);
+semaphore.release();
+```
 #### AtomicLong
 Implements [RAtomicLong](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RAtomicLong.java) and [RAtomicLongAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RAtomicLongAsync.java) interfaces
 ```java
-Redisson redisson = Redisson.create();
-
 RAtomicLong atomicLong = redisson.getAtomicLong("anyAtomicLong");
 atomicLong.set(3);
 atomicLong.incrementAndGet();
 atomicLong.get();
-
-redisson.shutdown();
 ```
 #### CountDownLatch
 Implements [RCountDownLatch](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RCountDownLatch.java) interface
