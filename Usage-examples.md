@@ -115,7 +115,19 @@ int index = set.rank(new SomeObject(g, d)); // get element index
 Double score = set.getScore(new SomeObject(g, d)); // get element score
 
 ```
+#### LexSortedSet
+Set collection for String objects only with lexicographical ordering.
 
+```java
+RLexSortedSet set = redisson.getLexSortedSet("simple");
+set.add("d");
+set.addAsync("e");
+set.add("f");
+
+set.lexRangeTail("d", false);
+set.lexCountHead("e");
+set.lexRange("d", true, "z", false);
+```
 #### Set
 Implements [RSet](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSet.java), [RSetAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSetAsync.java) and [Set](http://docs.oracle.com/javase/7/docs/api/java/util/Set.html) interfaces
 ```java
