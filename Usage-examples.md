@@ -11,6 +11,7 @@
 - [Blocking Queue](#blocking-queue)
 - [Blocking Deque](#blocking-deque)
 - [Lock](#lock)
+- [ReadWriteLock](#readwritelock)
 - [AtomicLong](#atomiclong)
 - [CountDownLatch](#countdownlatch)
 - [Publish subscribe](#publish-subscribe)
@@ -188,23 +189,47 @@ redisson.shutdown();
 ```
 
 #### Lock
-Implements [RLock](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RLock.java) and [Lock](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Lock.html) interfaces
+Reentrant Lock with ttl support.
 ```java
 Redisson redisson = Redisson.create();
 
 RLock lock = redisson.getLock("anyLock");
+// Most familiar locking method
 lock.lock();
-...
-lock.unlock();
 
 // Lock time-to-live support
 // releases lock automatically after 10 seconds
 // if unlock method not invoked
 lock.lock(10, TimeUnit.SECONDS);
+
+// Wait for 100 seconds and automatically unlock it after 10 seconds
+boolean res = lock.tryLock(100, 10, TimeUnit.SECONDS);
 ...
 lock.unlock();
+```
 
-redisson.shutdown();
+#### ReadWriteLock
+Reentrant ReadWriteLock with ttl support. Many ReadLock owners and only one WriteLock owner are allowed.
+```java
+RReadWriteLock rwlock = redisson.getLock("anyLock");
+// Most familiar locking method
+rwlock.readLock().lock();
+// or
+rwlock.writeLock().lock();
+
+// Lock time-to-live support
+// releases lock automatically after 10 seconds
+// if unlock method not invoked
+rwlock.readLock().lock(10, TimeUnit.SECONDS);
+// or
+rwlock.writeLock().lock(10, TimeUnit.SECONDS);
+
+// Wait for 100 seconds and automatically unlock it after 10 seconds
+boolean res = rwlock.readLock().tryLock(100, 10, TimeUnit.SECONDS);
+// or
+boolean res = rwlock.writeLock().tryLock(100, 10, TimeUnit.SECONDS);
+...
+lock.unlock();
 ```
 #### AtomicLong
 Implements [RAtomicLong](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RAtomicLong.java) and [RAtomicLongAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RAtomicLongAsync.java) interfaces
