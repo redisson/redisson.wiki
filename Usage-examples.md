@@ -1,6 +1,7 @@
 - [Future object with listeners](#future-object-with-listeners)
 - [Reactive Streams](#reactive-streams)
 - [Object storage](#object-storage)
+- [BitSet](#bitset)
 - [Map](#map)
 - [SortedSet](#sortedset)
 - [ScoredSortedSet](#scoredsortedset)
@@ -65,6 +66,16 @@ AnyObject obj = bucket.get();
 
 redisson.shutdown();
 ```
+#### BitSet
+
+```java
+RBitSet set = redisson.getBitSet("simpleBitset");
+set.set(0, true);
+set.set(1812, false);
+set.clear(0);
+set.addAsync("e");
+set.xor("anotherBitset");
+```
 #### Map
 Implements [RMap](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RMap.java), [RMapAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RMapAsync.java) and [ConcurrentMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentMap.html) interfaces
 ```java
@@ -87,7 +98,7 @@ map.fastRemoveAsync("321");
 redisson.shutdown();
 ```
 #### SortedSet
-Set collection uses comparator to sort elements and keep uniqueness.
+Set collection. Uses comparator to sort elements and keep uniqueness.
 ```java
 RSortedSet<Integer> set = redisson.getSortedSet("anySet");
 set.trySetComparator(new MyComparator()); // set object comparator
@@ -99,7 +110,7 @@ set.removeAsync(0);
 set.addAsync(5);
 ```
 #### ScoredSortedSet
-Set collection sorts elements by score defined during element insertion. Keeps elements uniqueness via element state comparison.
+Set collection. Sorts elements by score defined during element insertion. Keeps elements uniqueness via element state comparison.
 
 ```java
 RScoredSortedSet<SomeObject> set = redisson.getScoredSortedSet("simple");
