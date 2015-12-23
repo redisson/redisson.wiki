@@ -24,7 +24,7 @@
 - [Multiple commands batch (commands pipelining)](#multiple-commands-batch-commands-pipelining)
 - [Scripting](#scripting)
 - [Low level Redis client](#low-level-redis-client)
-- [Misc operations](#misc-operations)
+- [Operations with keys](#operations-with-keys)
 
 #### Future object with listeners
 Almost each Redisson object has an Async interface. Every async-method returns extended Future object with ability to add listeners. Thanks to this feature you can execute commands in fully non-blocking way.
@@ -381,15 +381,15 @@ client.shutdown();
 // or
 client.shutdownAsync();
 ```
-#### Misc operations
+#### Operations with keys
+Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
 ``` java
-long deletedObjects = redisson.delete("obj1", "obj2", "obj3");
+RKeys keys = redisson.getKeys();
 
-long deletedObjectsByPattern = redisson.deleteByPattern("test?");
+Iterable<String> allKeys = keys.getKeys();
+Iterable<String> foundedKeys = keys.getKeysByPattern('key*');
+keys.delete("obj1", "obj2", "obj3");
+keys.deleteByPattern("test?");
+keys.randomKey();
 
-Queue<String> foundKeys = redisson.getKeys().findKeysByPattern("name*object");
-
-redisson.flushdb();
-
-redisson.flushall();
 ```
