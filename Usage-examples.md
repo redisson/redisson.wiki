@@ -1,5 +1,6 @@
 - [Future object with listeners](#future-object-with-listeners)
 - [Reactive Streams](#reactive-streams)
+- [Operations with keys](#operations-with-keys)
 - [Object storage](#object-storage)
 - [BitSet](#bitset)
 - [Map](#map)
@@ -24,7 +25,6 @@
 - [Multiple commands batch (commands pipelining)](#multiple-commands-batch-commands-pipelining)
 - [Scripting](#scripting)
 - [Low level Redis client](#low-level-redis-client)
-- [Operations with keys](#operations-with-keys)
 
 #### Future object with listeners
 Almost each Redisson object has an Async interface. Every async-method returns extended Future object with ability to add listeners. Thanks to this feature you can execute commands in fully non-blocking way.
@@ -55,7 +55,18 @@ RQueueReactive queue = redisson.getQueue('queue');
 ...
 // and so on
 ```
+#### Operations with keys
+Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
+``` java
+RKeys keys = redisson.getKeys();
 
+Iterable<String> allKeys = keys.getKeys();
+Iterable<String> foundedKeys = keys.getKeysByPattern('key*');
+keys.delete("obj1", "obj2", "obj3");
+keys.deleteByPattern("test?");
+keys.randomKey();
+
+```
 #### Object storage
 Implements [RBucket](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucket.java) and [RBucketAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucketAsync.java) interfaces
 ```java
@@ -380,16 +391,4 @@ conn.closeAsync()
 client.shutdown();
 // or
 client.shutdownAsync();
-```
-#### Operations with keys
-Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
-``` java
-RKeys keys = redisson.getKeys();
-
-Iterable<String> allKeys = keys.getKeys();
-Iterable<String> foundedKeys = keys.getKeysByPattern('key*');
-keys.delete("obj1", "obj2", "obj3");
-keys.deleteByPattern("test?");
-keys.randomKey();
-
 ```
