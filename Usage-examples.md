@@ -3,10 +3,12 @@
 - [Object storage](#object-storage)
 - [BitSet](#bitset)
 - [Map](#map)
+- [Map with TTL](#map-with-ttl)
 - [SortedSet](#sortedset)
 - [ScoredSortedSet](#scoredsortedset)
 - [LexSortedSet](#lexsortedset)
 - [Set](#set)
+- [Set with TTL](#set-with-ttl)
 - [List](#list)
 - [Queue](#queue)
 - [Deque](#deque)
@@ -79,8 +81,6 @@ set.xor("anotherBitset");
 #### Map
 Implements [RMap](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RMap.java), [RMapAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RMapAsync.java) and [ConcurrentMap](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentMap.html) interfaces
 ```java
-Redisson redisson = Redisson.create();
-
 RMap<String, SomeObject> map = redisson.getMap("anyMap");
 SomeObject prevObject = map.put("123", new SomeObject());
 SomeObject currentObject = map.putIfAbsent("323", new SomeObject());
@@ -94,8 +94,15 @@ Future<Void> fastPutAsyncFuture = map.fastPutAsync("321");
 
 map.fastPutAsync("321", new SomeObject());
 map.fastRemoveAsync("321");
+```
+#### Map with TTL
+```java
+RMapCache<String, SomeObject> map = redisson.getMapCache("anyMap");
+map.put("key1", new SomeObject(), 10, TimeUnit.MINUTES);
+map.putIfAbsent("key2", new SomeObject(), 3, TimeUnit.SECONDS);
 
-redisson.shutdown();
+map.putAsync("key3", new SomeObject(), 60, TimeUnit.MINUTES);
+map.putIfAbsentAsync("key4", new SomeObject(), 15, TimeUnit.SECONDS);
 ```
 #### SortedSet
 Set collection. Uses comparator to sort elements and keep uniqueness.
