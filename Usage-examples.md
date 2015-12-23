@@ -149,15 +149,17 @@ set.lexRange("d", true, "z", false);
 #### Set
 Implements [RSet](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSet.java), [RSetAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RSetAsync.java) and [Set](http://docs.oracle.com/javase/7/docs/api/java/util/Set.html) interfaces
 ```java
-Redisson redisson = Redisson.create();
-
 RSet<SomeObject> set = redisson.getSet("anySet");
 set.add(new SomeObject());
 set.remove(new SomeObject());
 
 set.addAsync(new SomeObject());
-
-redisson.shutdown();
+```
+#### Set with TTL
+```java
+RSetCache<SomeObject> set = redisson.getSetCache("anySet");
+set.add(new SomeObject(), 10, TimeUnit.SECONDS);
+set.addAsync(new SomeObject(), 23, TimeUnit.SECONDS);
 ```
 #### List
 Implements [RList](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RList.java), [RListAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RListAsync.java) and [List](http://docs.oracle.com/javase/7/docs/api/java/util/List.html) interfaces
