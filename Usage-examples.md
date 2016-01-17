@@ -2,6 +2,7 @@
 - [Reactive Streams](#reactive-streams)
 - [Operations with keys](#operations-with-keys)
 - [Object storage](#object-storage)
+- [Bloom filter](#bloom-filter)
 - [BitSet](#bitset)
 - [Map](#map)
 - [Map with TTL](#map-with-ttl)
@@ -79,8 +80,18 @@ AnyObject obj = bucket.get();
 
 redisson.shutdown();
 ```
+#### Bloom filter
+```java
+RBloomFilter<SomeObject> bloomFilter = redisson.getBloomFilter("sample");
+// initialize bloom filter with 
+// expectedInsertions = 55000000
+// falseProbability = 0.03
+bloomFilter.tryInit(55000000L, 0.03);
+bloomFilter.add(new SomeObject("field1Value", "field2Value"));
+bloomFilter.add(new SomeObject("field5Value", "field8Value"));
+bloomFilter.contains(new SomeObject("field1Value", "field8Value"));
+```
 #### BitSet
-
 ```java
 RBitSet set = redisson.getBitSet("simpleBitset");
 set.set(0, true);
