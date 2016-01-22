@@ -69,13 +69,18 @@ keys.randomKey();
 
 ```
 #### Object storage
-Implements [RBucket](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucket.java) and [RBucketAsync](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/core/RBucketAsync.java) interfaces
 ```java
 Redisson redisson = Redisson.create();
 
 RBucket<AnyObject> bucket = redisson.getBucket("anyObject");
-bucket.set(new AnyObject());
-bucket.setAsync(new AnyObject());
+bucket.set(new AnyObject(1));
+bucket.setAsync(new AnyObject(2));
+
+bucket.trySet(new AnyObject(3));
+bucket.compareAndSet(new AnyObject(4), new AnyObject(5));
+bucket.getAndSet(new AnyObject(6));
+bucket.isExists();
+
 AnyObject obj = bucket.get();
 
 redisson.shutdown();
