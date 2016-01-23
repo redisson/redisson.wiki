@@ -446,6 +446,7 @@ Default value: `null`
 Name of client connection
 
 ##Master slave servers settings
+Master slave servers connection mode settings.
 
 ####useMasterSlaveServers
 
