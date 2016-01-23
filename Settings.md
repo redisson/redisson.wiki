@@ -136,11 +136,6 @@ Default value: `null`
 
 Name of client connection
 
-#####subscriptionsPerConnection
-
-#####clientName
-
-
 ##Elasticache servers settings
 Elasticache servers connection mode settings.
 
