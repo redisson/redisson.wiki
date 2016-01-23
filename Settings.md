@@ -3,7 +3,7 @@
 3. [Elasticache servers settings](#elasticache-servers-settings)
 4. [Single server settings](#single-server-settings)
 5. [Sentinel servers settings](#sentinel-servers-settings)
-6. [Master slave servers settings](#Master-slave-servers-settings)
+6. [Master slave servers settings](#master-slave-servers-settings)
 
 ##Common settings
 Settings for all connection modes.
