@@ -1,6 +1,6 @@
 1. [Common settings](#common-settings)
-2. [Cluster settings](#cluster-settings)
-3. [Elasticache settings](#elasticache-settings)
+2. [Cluster servers settings](#cluster-servers-settings)
+3. [Elasticache servers settings](#elasticache-servers-settings)
 4. [Single server settings](#single-server-settings)
 5. [Sentinel servers settings](#sentinel-servers-settings)
 6. [Master slave servers settings](#Master-slave-servers-settings)
@@ -37,7 +37,7 @@ Default value: `false`
 Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
-##Cluster settings
+##Cluster servers settings
 Cluster servers connection mode settings.
 
 ####useClusterServers
@@ -141,7 +141,7 @@ Name of client connection
 #####clientName
 
 
-##Elasticache settings
+##Elasticache servers settings
 Elasticache servers connection mode settings.
 
 #### useElasticacheServers
