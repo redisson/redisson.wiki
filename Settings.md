@@ -1,4 +1,12 @@
-##Basic settings
+1. [Common settings](#common-settings)
+2. [Cluster settings](#cluster-settings)
+3. [Elasticache settings](#elasticache-settings)
+4. [Single server settings](#single-server-settings)
+5. [Sentinel servers settings](#sentinel-servers-settings)
+6. [Master slave servers settings](#Master-slave-servers-settings)
+
+##Common settings
+Settings for all connection modes.
 
 ###codec
 Default value: `org.redisson.codec.JsonJacksonCodec`  
@@ -29,12 +37,10 @@ Default value: `false`
 Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
+##Cluster settings
+Cluster servers connection mode settings.
 
-
-
-##Five modes of Redis configuration:
-
-###1. useClusterServers
+####useClusterServers
 
 returns `ClusterServersConfig` object
 
@@ -135,7 +141,10 @@ Name of client connection
 #####clientName
 
 
-###2. useElasticacheServers
+##Elasticache settings
+Elasticache servers connection mode settings.
+
+#### useElasticacheServers
 returns `ElasticacheServersConfig` object
 
 Configuration for an [AWS ElastiCache](https://aws.amazon.com/ru/elasticache/) replication group. A replication group is composed of a single master endpoint and multiple read slaves.
@@ -224,7 +233,11 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
-###3. useSingleServer
+
+##Single server settings
+Single server connection mode settings.
+
+####useSingleServer
 returns `SingleServerConfig` object
 
 Configuration for single Redis server.
@@ -339,7 +352,10 @@ Default value: `null`
 
 Name of client connection
 
-###4. useSentinelServers
+##Sentinel servers settings
+Sentinel servers connection mode settings.
+
+####useSentinelServers
 returns `SentinelServersConfig` object
 
 Configuration for Redis Sentinel servers. Read more about how to configure Redis Sentinel servers [here](http://redis.io/topics/sentinel). 
@@ -429,7 +445,9 @@ Default value: `null`
 
 Name of client connection
 
-###5. useMasterSlaveServers
+##Master slave servers settings
+
+####useMasterSlaveServers
 
 returns `MasterSlaveServersConfig` object
 
