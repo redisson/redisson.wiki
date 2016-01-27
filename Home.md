@@ -98,12 +98,273 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
 ####Cluster mode
-Minimal cluster configuration requires to contain at least three master nodes. Redis cluster configuration documentation is available [here](http://redis.io/topics/cluster-tutorial).
+Documentation covers Redis server cluster configuration is [here](http://redis.io/topics/cluster-tutorial). Minimal cluster configuration requires to contain at least three master nodes. Cluster connection mode activated by follow line: `ClusterServersConfig clusterConfig = config.useClusterServers();`  
 
+`ClusterServersConfig` has follow settings:
 
+#####addNodeAddress
+Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
+
+#####scanInterval
+Default value: `1000`
+
+Redis cluster scan interval in milliseconds.
+
+#####readFromSlaves
+Default value: `true`
+
+Whether to use cluster slave nodes for read-operations. `true` if so.
+
+#####loadBalancer
+Default value: `org.redisson.connection.balancer.RoundRobinLoadBalancer`
+
+Сonnection load balancer for multiple Redis slave servers.
+#####slaveSubscriptionConnectionMinimumIdleSize
+Default value: `1`
+
+Redis 'slave' node minimum idle subscription (pub/sub) connection amount for <b>each</b> slave node
+#####slaveSubscriptionConnectionPoolSize
+Default value: `25`
+
+Redis 'slave' node maximum subscription (pub/sub) connection pool size for <b>each</b> slave node
+#####slaveConnectionMinimumIdleSize
+Default value: `1`
+
+Redis 'slave' node minimum idle connection amount for <b>each</b> slave node
+#####slaveConnectionPoolSize
+Default value: `100`
+
+Redis 'slave' node maximum connection pool size for <b>each</b> slave node
+#####masterConnectionMinimumIdleSize
+Default value: `5`
+
+Redis 'master' node minimum idle connection amount for <b>each</b> slave node
+#####masterConnectionPoolSize
+Default value: `100`
+
+Redis 'master' node maximum connection pool size
+#####idleConnectionTimeout
+Default value: `10000`
+
+If pooled connection not used for a <code>timeout</code> time and current connections amount bigger than minimum idle connections pool size, then it will closed and removed from pool. Value in milliseconds.
+#####connectTimeout
+Default value: `1000`
+
+Timeout during connecting to any Redis server.
+#####timeout
+Default value: `1000`
+
+Redis server response timeout. Starts to countdown when Redis command was succesfully sent. Value in milliseconds.
+#####retryAttempts
+Default value: `3`
+
+Error will be thrown if Redis command can't be sended to Redis server after __retryAttempts__. But if it sent succesfully then __timeout__ will be started.
+
+#####retryInterval
+Default value: `1000`
+
+Time interval after which another one attempt to send Redis command will be executed. Value in milliseconds.
+#####reconnectionTimeout
+Default value: `3000`
+
+Redis server reconnection attempt timeout. On every such timeout event Redisson tries to connect to disconnected Redis server. Value in milliseconds.
+
+#####failedAttempts
+Default value: `3`
+
+Redis server will be excluded from the internal list of available slave nodes when sequential unsuccessful execution attempts of any Redis command reaches __failedAttempts__.
+#####database
+Default value: `0`
+
+Database index used for Redis connection
+#####password
+Default value: `null`
+
+Password for Redis server authentication.
+#####subscriptionsPerConnection
+Default value: `5`
+
+Subscriptions per Redis connection limit
+#####clientName
+Default value: `null`
+
+Name of client connection
 
 ####Elasticache mode
+Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line: `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
+
+`ElasticacheServersConfig` has follow settings:
+
+#####addNodeAddress
+Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
+
+#####scanInterval
+Default value: `1000`
+
+Elasticache node scan interval in milliseconds.
+
+#####loadBalancer
+Default value: `org.redisson.connection.balancer.RoundRobinLoadBalancer`
+
+Сonnection load balancer for multiple Redis slave servers.
+#####slaveSubscriptionConnectionMinimumIdleSize
+Default value: `1`
+
+Redis 'slave' node minimum idle subscription (pub/sub) connection amount for <b>each</b> slave node
+#####slaveSubscriptionConnectionPoolSize
+Default value: `25`
+
+Redis 'slave' node maximum subscription (pub/sub) connection pool size for <b>each</b> slave node
+#####slaveConnectionMinimumIdleSize
+Default value: `1`
+
+Redis 'slave' node minimum idle connection amount for <b>each</b> slave node
+#####slaveConnectionPoolSize
+Default value: `100`
+
+Redis 'slave' node maximum connection pool size for <b>each</b> slave node
+#####masterConnectionMinimumIdleSize
+Default value: `5`
+
+Redis 'master' node minimum idle connection amount for <b>each</b> slave node
+#####masterConnectionPoolSize
+Default value: `100`
+
+Redis 'master' node maximum connection pool size
+#####idleConnectionTimeout
+Default value: `10000`
+
+If pooled connection not used for a <code>timeout</code> time and current connections amount bigger than minimum idle connections pool size, then it will closed and removed from pool. Value in milliseconds.
+#####connectTimeout
+Default value: `1000`
+
+Timeout during connecting to any Redis server.
+#####timeout
+Default value: `1000`
+
+Redis server response timeout. Starts to countdown when Redis command was succesfully sent. Value in milliseconds.
+#####retryAttempts
+Default value: `3`
+
+Error will be thrown if Redis command can't be sended to Redis server after __retryAttempts__. But if it sent succesfully then __timeout__ will be started.
+
+#####retryInterval
+Default value: `1000`
+
+Time interval after which another one attempt to send Redis command will be executed. Value in milliseconds.
+#####reconnectionTimeout
+Default value: `3000`
+
+Redis server reconnection attempt timeout. On every such timeout event Redisson tries to connect to disconnected Redis server. Value in milliseconds.
+
+#####failedAttempts
+Default value: `3`
+
+Redis server will be excluded from the internal list of available slave nodes when sequential unsuccessful execution attempts of any Redis command reaches __failedAttempts__.
+#####database
+Default value: `0`
+
+Database index used for Redis connection
+#####password
+Default value: `null`
+
+Password for Redis server authentication.
+#####subscriptionsPerConnection
+Default value: `5`
+
+Subscriptions per Redis connection limit
+#####clientName
+Default value: `null`
+
+Name of client connection
+
 ####Single instance mode
+
+Documentation covers Redis single server configuration is [here](http://redis.io/topics/config). Single server connection mode activated by follow line:  
+`SingleServerConfig clusterConfig = config.useSingleServer();`  
+
+`SingleServerConfig` has follow settings:
+
+#####address
+Redis server address in `host:port` format.
+
+#####subscriptionConnectionMinimumIdleSize
+Default value: `1`
+
+Minimum idle Redis subscription connection amount.
+
+#####subscriptionConnectionPoolSize
+Default value: `25`
+
+Redis subscription connection maximum pool size.
+
+#####connectionMinimumIdleSize
+Default value: `5`
+
+Minimum idle Redis connection amount.
+
+#####connectionPoolSize
+Default value: `100`
+
+Redis connection maximum pool size.
+
+#####dnsMonitoring
+Default value: `false`
+
+If `true` server address will be monitored for changes in DNS.
+
+#####dnsMonitoringInterval
+Default value: `5000`
+
+DNS change monitoring interval.
+
+#####idleConnectionTimeout
+Default value: `10000`
+
+If pooled connection not used for a <code>timeout</code> time and current connections amount bigger than minimum idle connections pool size, then it will closed and removed from pool. Value in milliseconds.
+#####connectTimeout
+Default value: `1000`
+
+Timeout during connecting to any Redis server.
+#####timeout
+Default value: `1000`
+
+Redis server response timeout. Starts to countdown when Redis command was succesfully sent. Value in milliseconds.
+#####retryAttempts
+Default value: `3`
+
+Error will be thrown if Redis command can't be sended to Redis server after __retryAttempts__. But if it sent succesfully then __timeout__ will be started.
+
+#####retryInterval
+Default value: `1000`
+
+Time interval after which another one attempt to send Redis command will be executed. Value in milliseconds.
+#####reconnectionTimeout
+Default value: `3000`
+
+Redis server reconnection attempt timeout. On every such timeout event Redisson tries to connect to disconnected Redis server. Value in milliseconds.
+
+#####failedAttempts
+Default value: `3`
+
+Redis server will be excluded from the internal list of available slave nodes when sequential unsuccessful execution attempts of any Redis command reaches __failedAttempts__.
+#####database
+Default value: `0`
+
+Database index used for Redis connection
+#####password
+Default value: `null`
+
+Password for Redis server authentication.
+#####subscriptionsPerConnection
+Default value: `5`
+
+Subscriptions per Redis connection limit
+#####clientName
+Default value: `null`
+
+Name of client connection
+
 ####Sentinel mode
 ####Master slave mode
 ##Operations execution
