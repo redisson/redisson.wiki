@@ -57,9 +57,51 @@ Table of Contents (in active development)
   * [Operations with nodes](#operations-with-nodes)
 
 ##Overview
-
+Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. Each Redis server instance can handle up to 1TB RAM.  
+Based on [Netty](http://netty.io/) framework. [Redis](http://redis.io) 2.8+ and JDK 1.6+ compatible.
 ##Configuration
+Redisson supports five connection modes with Redis server. Follow settings are common for all modes:
+
+#####codec
+Default value: `org.redisson.codec.JsonJacksonCodec`  
+
+Redis data codec. Used during read and write Redis data. Several implementations are available:  
+
+Codec class name| Description
+--- | --- | ---
+`org.redisson.codec.JsonJacksonCodec`| [Jackson JSON](https://github.com/FasterXML/jackson) codec
+`org.redisson.codec.CborJacksonCodec`| [CBOR](http://cbor.io/) binary json codec  
+`org.redisson.codec.MsgPackJacksonCodec`| [MsgPack](http://msgpack.org/) binary json codec  
+`org.redisson.codec.KryoCodec`| [Kryo](https://github.com/EsotericSoftware/kryo) binary codec  
+`org.redisson.codec.SerializationCodec`| JDK Serialization codec  
+`org.redisson.codec.FstCodec`| [FST](https://github.com/RuedigerMoeller/fast-serialization) up to 10 times faster and 100% JDK Serialization compatible codec  
+`org.redisson.codec.LZ4Codec`| [LZ4](https://github.com/jpountz/lz4-java) compression codec  
+`org.redisson.codec.SnappyCodec`| [Snappy](https://github.com/xerial/snappy-java) compression codec  
+`org.redisson.client.codec.StringCodec`| simple String codec  
+`org.redisson.client.codec.LongCodec`| simple Long codec  
+
+#####threads
+Default value: `current_processors_amount * 2`
+
+Threads amount shared between all redis node clients.
+
+#####eventLoopGroup
+
+Use external EventLoopGroup. EventLoopGroup processes all Netty connection tied with Redis servers by own threads. Each Redisson client creates own EventLoopGroup by default. So if there are multiple Redisson instances in same JVM it would be useful to share one EventLoopGroup among them.  
+
+Only `io.netty.channel.epoll.EpollEventLoopGroup` or `io.netty.channel.nio.NioEventLoopGroup` allowed for usage.
+
+#####useLinuxNativeEpoll
+Default value: `false`
+
+Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
+<b>netty-transport-native-epoll</b> library should be included in classpath.
+
 ####Cluster mode
+Minimal cluster configuration requires to contain at least three master nodes. Redis cluster configuration documentation is available [here](http://redis.io/topics/cluster-tutorial).
+
+
+
 ####Elasticache mode
 ####Single instance mode
 ####Sentinel mode
