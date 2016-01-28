@@ -15,8 +15,9 @@ Table of Contents (in active development)
 =================
 * [Overview](#overview)
 * [Configuration](#configuration)
-  * [Declaratively configuration](#declaratively-configuration)
   * [Programmatically configuration](#programmatically-configuration)
+  * [Declaratively configuration](#declaratively-configuration)
+  * [Common settings](#common-settings)
   * [Cluster mode](#cluster-mode)
     * [Settings](#cluster-settings)
     * [JSON and YAML config format](#cluster-json-and-yaml-format)
@@ -73,7 +74,42 @@ Table of Contents (in active development)
 Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. Each Redis server instance can handle up to 1TB RAM.  
 Based on [Netty](http://netty.io/) framework. [Redis](http://redis.io) 2.8+ and JDK 1.6+ compatible.
 ##Configuration
-Redisson supports five connection modes with Redis server. Follow settings are common for all modes:
+##Programmatically configuration
+Programmatic configuration performed by `Config` object instance. For example:  
+```java
+Config config = new Config();
+config.setUseLinuxNativeEpoll(true);
+config.useClusterServers()
+      .addNodeAddress("127.0.0.1:7181");
+```
+##Declaratively configuration
+
+Redisson configuration could be loaded from JSON or YAML format.  
+In order to read configuration from JSON use `Config.fromJSON` method by pointing config source:  
+```java
+Config config = Config.fromJSON(new File("config-file.json"));  
+RedissonClient redisson = Redisson.create(config);
+```
+In order to write configuration to JSON use `Config.toJSON` method:
+```java
+Config config = new Config();
+// ... many settings are set here
+String jsonFormat = config.toJSON();
+```
+In order to read configuration from YAML use `config.fromYAML` method by pointing config source:  
+```java
+Config config = Config.fromJSON(new File("config-file.yaml"));  
+RedissonClient redisson = Redisson.create(config);
+```
+In order to write configuration to YAML use `config.toYAML` method:
+```java
+Config config = new Config();
+// ... many settings are set here
+String jsonFormat = config.toYAML();
+```
+##Common settings
+
+Follow settings are common for all modes:
 
 #####codec
 Default value: `org.redisson.codec.JsonJacksonCodec`  
