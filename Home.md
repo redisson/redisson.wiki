@@ -19,19 +19,19 @@ Table of Contents (in active development)
   * [Declaratively configuration](#declaratively-configuration)
   * [Common settings](#common-settings)
   * [Cluster mode](#cluster-mode)
-    * [Settings](#cluster-settings)
-    * [JSON and YAML config format](#cluster-json-and-yaml-format)
+    * [Settings](#cluster-mode-settings)
+    * [JSON and YAML config format](#cluster-mode-json-and-yaml-config-format)
   * [Elasticache mode](#elasticache-mode)
-    * [Settings](#elasticache-settings)
-    * [JSON and YAML config format](#elasticache-json-and-yaml-format)
+    * [Settings](#elasticache-mode-settings)
+    * [JSON and YAML config format](#elasticache-json-and-yaml-config-format)
   * [Single instance mode](#single-instance-mode)
-    * [Settings](#single-instance-settings)
+    * [Settings](#single-instance-mode-settings)
     * [JSON and YAML config format](#single-instance-json-and-yaml-format)
   * [Sentinel mode](#sentinel-mode)
-    * [Settings](#sentinel-settings)
+    * [Settings](#sentinel-mode-settings)
     * [JSON and YAML config format](#sentinel-json-and-yaml-format)
   * [Master slave mode](#master-slave-mode)
-    * [Settings](#master-slave-settings)
+    * [Settings](#master-slave-mode-settings)
     * [JSON and YAML config format](#master-slave-json-and-yaml-format)
 * [Operations execution](#operations-execution)
   * [Sync way](#sync-way)
@@ -109,7 +109,7 @@ String jsonFormat = config.toYAML();
 ```
 ##Common settings
 
-Follow settings are common for all modes:
+Follow settings are belong to `org.redisson.Config` object and common for all modes:
 
 #####codec
 Default value: `org.redisson.codec.JsonJacksonCodec`  
@@ -147,10 +147,11 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
 ####Cluster mode
+####Cluster mode settings
 Documentation covers Redis server cluster configuration is [here](http://redis.io/topics/cluster-tutorial). Minimal cluster configuration requires to contain at least three master nodes. Cluster connection mode activated by follow line:  
 `ClusterServersConfig clusterConfig = config.useClusterServers();`  
 
-`ClusterServersConfig` has follow settings:
+`ClusterServersConfig` object has follow settings:
 
 #####addNodeAddress
 Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
@@ -239,6 +240,80 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
+
+####Cluster mode JSON and YAML config format
+Below is cluster configuration in JSON format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+```json
+{
+   "clusterServersConfig":{
+      "idleConnectionTimeout":10000,
+      "pingTimeout":1000,
+      "connectTimeout":1000,
+      "timeout":1000,
+      "retryAttempts":3,
+      "retryInterval":1000,
+      "reconnectionTimeout":3000,
+      "failedAttempts":3,
+      "password":null,
+      "subscriptionsPerConnection":5,
+      "clientName":null,
+      "loadBalancer":{
+         "class":"org.redisson.connection.balancer.RoundRobinLoadBalancer"
+      },
+      "slaveSubscriptionConnectionMinimumIdleSize":1,
+      "slaveSubscriptionConnectionPoolSize":25,
+      "slaveConnectionMinimumIdleSize":5,
+      "slaveConnectionPoolSize":100,
+      "masterConnectionMinimumIdleSize":5,
+      "masterConnectionPoolSize":100,
+      "readMode":"SLAVE",
+      "nodeAddresses":[
+         "//127.0.0.1:7004",
+         "//127.0.0.1:7001",
+         "//127.0.0.1:7000"
+      ],
+      "scanInterval":1000
+   },
+   "threads":0,
+   "codec":null,
+   "useLinuxNativeEpoll":false,
+   "eventLoopGroup":null
+}
+```
+
+Below is cluster configuration in YAML format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+```yaml
+---
+clusterServersConfig:
+  idleConnectionTimeout: 10000
+  pingTimeout: 1000
+  connectTimeout: 1000
+  timeout: 1000
+  retryAttempts: 3
+  retryInterval: 1000
+  reconnectionTimeout: 3000
+  failedAttempts: 3
+  password: null
+  subscriptionsPerConnection: 5
+  clientName: null
+  loadBalancer: !<org.redisson.connection.balancer.RoundRobinLoadBalancer> {}
+  slaveSubscriptionConnectionMinimumIdleSize: 1
+  slaveSubscriptionConnectionPoolSize: 25
+  slaveConnectionMinimumIdleSize: 5
+  slaveConnectionPoolSize: 100
+  masterConnectionMinimumIdleSize: 5
+  masterConnectionPoolSize: 100
+  readMode: "SLAVE"
+  nodeAddresses:
+  - "//127.0.0.1:7004"
+  - "//127.0.0.1:7001"
+  - "//127.0.0.1:7000"
+  scanInterval: 1000
+threads: 0
+codec: null
+useLinuxNativeEpoll: false
+eventLoopGroup: null
+```
 
 ####Elasticache mode
 Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line: `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
