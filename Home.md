@@ -29,7 +29,7 @@ Table of Contents (in active development)
     * [JSON and YAML config format](#single-instance-json-and-yaml-config-format)
   * [Sentinel mode](#sentinel-mode)
     * [Settings](#sentinel-settings)
-    * [JSON and YAML config format](#sentinel-json-and-yaml-format)
+    * [JSON and YAML config format](#sentinel-json-and-yaml-config-format)
   * [Master slave mode](#master-slave-mode)
     * [Settings](#master-slave-mode-settings)
     * [JSON and YAML config format](#master-slave-json-and-yaml-format)
@@ -568,7 +568,6 @@ Default value: `null`
 
 Name of client connection
 
-
 ####Single instance JSON and YAML config format
 Below is single instance configuration example in JSON format. All property names matches with `SingleServerConfig` and `Config` object property names.
 ```json
@@ -633,6 +632,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 ####Sentinel mode
+####Sentinel settings
 
 Documentation covers Redis server sentinel configuration is [here](http://redis.io/topics/sentinel). Cluster connection mode activated by follow line:  
 `SentinelServersConfig clusterConfig = config.useSentinelServers();`  
@@ -721,6 +721,79 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
+####Sentinel JSON and YAML config format
+Below is sentinel configuration example in JSON format. All property names matches with `SentinelServersConfig` and `Config` object property names.
+```json
+{
+   "sentinelServersConfig":{
+      "idleConnectionTimeout":10000,
+      "pingTimeout":1000,
+      "connectTimeout":1000,
+      "timeout":1000,
+      "retryAttempts":3,
+      "retryInterval":1000,
+      "reconnectionTimeout":3000,
+      "failedAttempts":3,
+      "password":null,
+      "subscriptionsPerConnection":5,
+      "clientName":null,
+      "loadBalancer":{
+         "class":"org.redisson.connection.balancer.RoundRobinLoadBalancer"
+      },
+      "slaveSubscriptionConnectionMinimumIdleSize":1,
+      "slaveSubscriptionConnectionPoolSize":25,
+      "slaveConnectionMinimumIdleSize":5,
+      "slaveConnectionPoolSize":100,
+      "masterConnectionMinimumIdleSize":5,
+      "masterConnectionPoolSize":100,
+      "readMode":"SLAVE",
+      "sentinelAddresses":[
+         "//127.0.0.1:26379",
+         "//127.0.0.1:26389"
+      ],
+      "masterName":"mymaster",
+      "database":0
+   },
+   "threads":0,
+   "codec":null,
+   "useLinuxNativeEpoll":false,
+   "eventLoopGroup":null
+}
+```
+
+Below is sentinel configuration example in YAML format. All property names matches with `SentinelServersConfig` and `Config` object property names.
+```yaml
+---
+sentinelServersConfig:
+  idleConnectionTimeout: 10000
+  pingTimeout: 1000
+  connectTimeout: 1000
+  timeout: 1000
+  retryAttempts: 3
+  retryInterval: 1000
+  reconnectionTimeout: 3000
+  failedAttempts: 3
+  password: null
+  subscriptionsPerConnection: 5
+  clientName: null
+  loadBalancer: !<org.redisson.connection.balancer.RoundRobinLoadBalancer> {}
+  slaveSubscriptionConnectionMinimumIdleSize: 1
+  slaveSubscriptionConnectionPoolSize: 25
+  slaveConnectionMinimumIdleSize: 5
+  slaveConnectionPoolSize: 100
+  masterConnectionMinimumIdleSize: 5
+  masterConnectionPoolSize: 100
+  readMode: "SLAVE"
+  sentinelAddresses:
+  - "//127.0.0.1:26379"
+  - "//127.0.0.1:26389"
+  masterName: "mymaster"
+  database: 0
+threads: 0
+codec: null
+useLinuxNativeEpoll: false
+eventLoopGroup: null
+```
 
 ####Master slave mode
 
