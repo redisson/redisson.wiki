@@ -19,16 +19,16 @@ Table of Contents (in active development)
   * [Declaratively configuration](#declaratively-configuration)
   * [Common settings](#common-settings)
   * [Cluster mode](#cluster-mode)
-    * [Settings](#cluster-mode-settings)
-    * [JSON and YAML config format](#cluster-mode-json-and-yaml-config-format)
+    * [Settings](#cluster-settings)
+    * [JSON and YAML config format](#cluster-json-and-yaml-config-format)
   * [Elasticache mode](#elasticache-mode)
-    * [Settings](#elasticache-mode-settings)
+    * [Settings](#elasticache-settings)
     * [JSON and YAML config format](#elasticache-json-and-yaml-config-format)
   * [Single instance mode](#single-instance-mode)
     * [Settings](#single-instance-mode-settings)
     * [JSON and YAML config format](#single-instance-json-and-yaml-format)
   * [Sentinel mode](#sentinel-mode)
-    * [Settings](#sentinel-mode-settings)
+    * [Settings](#sentinel-settings)
     * [JSON and YAML config format](#sentinel-json-and-yaml-format)
   * [Master slave mode](#master-slave-mode)
     * [Settings](#master-slave-mode-settings)
@@ -148,7 +148,7 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
 ####Cluster mode
-####Cluster mode settings
+####Cluster settings
 Documentation covers Redis server cluster configuration is [here](http://redis.io/topics/cluster-tutorial). Minimal cluster configuration requires to contain at least three master nodes. Cluster connection mode activated by follow line:  
 `ClusterServersConfig clusterConfig = config.useClusterServers();`  
 
@@ -242,8 +242,8 @@ Default value: `null`
 
 Name of client connection
 
-####Cluster mode JSON and YAML config format
-Below is cluster configuration in JSON format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+####Cluster JSON and YAML config format
+Below is cluster configuration example in JSON format. All property names matches with `ClusterServersConfig` and `Config` object property names.
 ```json
 {
    "clusterServersConfig":{
@@ -282,7 +282,7 @@ Below is cluster configuration in JSON format. All property names matches with `
 }
 ```
 
-Below is cluster configuration in YAML format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+Below is cluster configuration example in YAML format. All property names matches with `ClusterServersConfig` and `Config` object property names.
 ```yaml
 ---
 clusterServersConfig:
@@ -317,6 +317,7 @@ eventLoopGroup: null
 ```
 
 ####Elasticache mode
+####Elasticache settings
 Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line: `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
 
 `ElasticacheServersConfig` has follow settings:
@@ -403,6 +404,80 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
+
+####Elasticache JSON and YAML config format
+Below is cluster configuration example in JSON format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+```json
+{
+   "clusterServersConfig":{
+      "idleConnectionTimeout":10000,
+      "pingTimeout":1000,
+      "connectTimeout":1000,
+      "timeout":1000,
+      "retryAttempts":3,
+      "retryInterval":1000,
+      "reconnectionTimeout":3000,
+      "failedAttempts":3,
+      "password":null,
+      "subscriptionsPerConnection":5,
+      "clientName":null,
+      "loadBalancer":{
+         "class":"org.redisson.connection.balancer.RoundRobinLoadBalancer"
+      },
+      "slaveSubscriptionConnectionMinimumIdleSize":1,
+      "slaveSubscriptionConnectionPoolSize":25,
+      "slaveConnectionMinimumIdleSize":5,
+      "slaveConnectionPoolSize":100,
+      "masterConnectionMinimumIdleSize":5,
+      "masterConnectionPoolSize":100,
+      "readMode":"SLAVE",
+      "nodeAddresses":[
+         "//127.0.0.1:7004",
+         "//127.0.0.1:7001",
+         "//127.0.0.1:7000"
+      ],
+      "scanInterval":1000
+   },
+   "threads":0,
+   "codec":null,
+   "useLinuxNativeEpoll":false,
+   "eventLoopGroup":null
+}
+```
+
+Below is cluster configuration example in YAML format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+```yaml
+---
+clusterServersConfig:
+  idleConnectionTimeout: 10000
+  pingTimeout: 1000
+  connectTimeout: 1000
+  timeout: 1000
+  retryAttempts: 3
+  retryInterval: 1000
+  reconnectionTimeout: 3000
+  failedAttempts: 3
+  password: null
+  subscriptionsPerConnection: 5
+  clientName: null
+  loadBalancer: !<org.redisson.connection.balancer.RoundRobinLoadBalancer> {}
+  slaveSubscriptionConnectionMinimumIdleSize: 1
+  slaveSubscriptionConnectionPoolSize: 25
+  slaveConnectionMinimumIdleSize: 5
+  slaveConnectionPoolSize: 100
+  masterConnectionMinimumIdleSize: 5
+  masterConnectionPoolSize: 100
+  readMode: "SLAVE"
+  nodeAddresses:
+  - "//127.0.0.1:7004"
+  - "//127.0.0.1:7001"
+  - "//127.0.0.1:7000"
+  scanInterval: 1000
+threads: 0
+codec: null
+useLinuxNativeEpoll: false
+eventLoopGroup: null
+```
 
 ####Single instance mode
 
