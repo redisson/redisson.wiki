@@ -406,10 +406,10 @@ Default value: `null`
 Name of client connection
 
 ####Elasticache JSON and YAML config format
-Below is cluster configuration example in JSON format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+Below is elasticache configuration example in JSON format. All property names matches with `ElasticacheServersConfig` and `Config` object property names.
 ```json
 {
-   "clusterServersConfig":{
+   "elasticacheServersConfig":{
       "idleConnectionTimeout":10000,
       "pingTimeout":1000,
       "connectTimeout":1000,
@@ -432,11 +432,12 @@ Below is cluster configuration example in JSON format. All property names matche
       "masterConnectionPoolSize":100,
       "readMode":"SLAVE",
       "nodeAddresses":[
-         "//127.0.0.1:7004",
-         "//127.0.0.1:7001",
-         "//127.0.0.1:7000"
+         "//127.0.0.1:2812",
+         "//127.0.0.1:2815",
+         "//127.0.0.1:2813"
       ],
-      "scanInterval":1000
+      "scanInterval":1000,
+      "database":0
    },
    "threads":0,
    "codec":null,
@@ -445,10 +446,10 @@ Below is cluster configuration example in JSON format. All property names matche
 }
 ```
 
-Below is cluster configuration example in YAML format. All property names matches with `ClusterServersConfig` and `Config` object property names.
+Below is elasticache configuration example in YAML format. All property names matches with `ElasticacheServersConfig` and `Config` object property names.
 ```yaml
 ---
-clusterServersConfig:
+elasticacheServersConfig:
   idleConnectionTimeout: 10000
   pingTimeout: 1000
   connectTimeout: 1000
@@ -469,10 +470,11 @@ clusterServersConfig:
   masterConnectionPoolSize: 100
   readMode: "SLAVE"
   nodeAddresses:
-  - "//127.0.0.1:7004"
-  - "//127.0.0.1:7001"
-  - "//127.0.0.1:7000"
+  - "//127.0.0.1:2812"
+  - "//127.0.0.1:2815"
+  - "//127.0.0.1:2813"
   scanInterval: 1000
+  database: 0
 threads: 0
 codec: null
 useLinuxNativeEpoll: false
