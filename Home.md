@@ -25,8 +25,8 @@ Table of Contents (in active development)
     * [Settings](#elasticache-settings)
     * [JSON and YAML config format](#elasticache-json-and-yaml-config-format)
   * [Single instance mode](#single-instance-mode)
-    * [Settings](#single-instance-mode-settings)
-    * [JSON and YAML config format](#single-instance-json-and-yaml-format)
+    * [Settings](#single-instance-settings)
+    * [JSON and YAML config format](#single-instance-json-and-yaml-config-format)
   * [Sentinel mode](#sentinel-mode)
     * [Settings](#sentinel-settings)
     * [JSON and YAML config format](#sentinel-json-and-yaml-format)
@@ -482,7 +482,7 @@ eventLoopGroup: null
 ```
 
 ####Single instance mode
-
+####Single instance settings
 Documentation covers Redis single server configuration is [here](http://redis.io/topics/config). Single server connection mode activated by follow line:  
 `SingleServerConfig clusterConfig = config.useSingleServer();`  
 
@@ -568,6 +568,70 @@ Default value: `null`
 
 Name of client connection
 
+
+####Single instance JSON and YAML config format
+Below is single instance configuration example in JSON format. All property names matches with `SingleServerConfig` and `Config` object property names.
+```json
+{
+   "singleServerConfig":{
+      "idleConnectionTimeout":10000,
+      "pingTimeout":1000,
+      "connectTimeout":1000,
+      "timeout":1000,
+      "retryAttempts":3,
+      "retryInterval":1000,
+      "reconnectionTimeout":3000,
+      "failedAttempts":3,
+      "password":null,
+      "subscriptionsPerConnection":5,
+      "clientName":null,
+      "address":[
+         "//127.0.0.1:6379"
+      ],
+      "subscriptionConnectionMinimumIdleSize":1,
+      "subscriptionConnectionPoolSize":25,
+      "connectionMinimumIdleSize":5,
+      "connectionPoolSize":100,
+      "database":0,
+      "dnsMonitoring":false,
+      "dnsMonitoringInterval":5000
+   },
+   "threads":0,
+   "codec":null,
+   "useLinuxNativeEpoll":false,
+   "eventLoopGroup":null
+}
+```
+
+Below is single instance configuration example in YAML format. All property names matches with `SingleServerConfig` and `Config` object property names.
+```yaml
+---
+singleServerConfig:
+  idleConnectionTimeout: 10000
+  pingTimeout: 1000
+  connectTimeout: 1000
+  timeout: 1000
+  retryAttempts: 3
+  retryInterval: 1000
+  reconnectionTimeout: 3000
+  failedAttempts: 3
+  password: null
+  subscriptionsPerConnection: 5
+  clientName: null
+  address:
+  - "//127.0.0.1:6379"
+  subscriptionConnectionMinimumIdleSize: 1
+  subscriptionConnectionPoolSize: 25
+  connectionMinimumIdleSize: 5
+  connectionPoolSize: 100
+  database: 0
+  dnsMonitoring: false
+  dnsMonitoringInterval: 5000
+threads: 0
+codec: null
+useLinuxNativeEpoll: false
+eventLoopGroup: null
+```
 ####Sentinel mode
 
 Documentation covers Redis server sentinel configuration is [here](http://redis.io/topics/sentinel). Cluster connection mode activated by follow line:  
