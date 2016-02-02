@@ -890,7 +890,7 @@ Name of client connection
 Below is master slave configuration example in JSON format. All property names matches with `MasterSlaveServersConfig` and `Config` object property names.
 ```json
 {
-   "sentinelServersConfig":{
+   "masterSlaveServersConfig":{
       "idleConnectionTimeout":10000,
       "pingTimeout":1000,
       "connectTimeout":1000,
@@ -912,11 +912,13 @@ Below is master slave configuration example in JSON format. All property names m
       "masterConnectionMinimumIdleSize":5,
       "masterConnectionPoolSize":100,
       "readMode":"SLAVE",
-      "sentinelAddresses":[
-         "//127.0.0.1:26379",
-         "//127.0.0.1:26389"
+      "slaveAddresses":[
+         "//127.0.0.1:6381",
+         "//127.0.0.1:6380"
       ],
-      "masterName":"mymaster",
+      "masterAddress":[
+         "//127.0.0.1:6379"
+      ],
       "database":0
    },
    "threads":0,
@@ -929,7 +931,7 @@ Below is master slave configuration example in JSON format. All property names m
 Below is master slave configuration example in YAML format. All property names matches with `MasterSlaveServersConfig` and `Config` object property names.
 ```yaml
 ---
-sentinelServersConfig:
+masterSlaveServersConfig:
   idleConnectionTimeout: 10000
   pingTimeout: 1000
   connectTimeout: 1000
@@ -949,10 +951,11 @@ sentinelServersConfig:
   masterConnectionMinimumIdleSize: 5
   masterConnectionPoolSize: 100
   readMode: "SLAVE"
-  sentinelAddresses:
-  - "//127.0.0.1:26379"
-  - "//127.0.0.1:26389"
-  masterName: "mymaster"
+  slaveAddresses:
+  - "//127.0.0.1:6381"
+  - "//127.0.0.1:6380"
+  masterAddress:
+  - "//127.0.0.1:6379"
   database: 0
 threads: 0
 codec: null
