@@ -31,8 +31,8 @@ Table of Contents (in active development)
     * [Settings](#sentinel-settings)
     * [JSON and YAML config format](#sentinel-json-and-yaml-config-format)
   * [Master slave mode](#master-slave-mode)
-    * [Settings](#master-slave-mode-settings)
-    * [JSON and YAML config format](#master-slave-json-and-yaml-format)
+    * [Settings](#master-slave-settings)
+    * [JSON and YAML config format](#master-slave-json-and-yaml-config-format)
 * [Operations execution](#operations-execution)
   * [Sync way](#sync-way)
   * [Async way](#async-way)
@@ -796,6 +796,7 @@ eventLoopGroup: null
 ```
 
 ####Master slave mode
+####Master slave settings
 
 Documentation covers Redis server master/slave configuration is [here](http://redis.io/topics/replication). Master slave connection mode activated by follow line:  
 `MasterSlaveServersConfig clusterConfig = config.useMasterSlaveServers();`  
@@ -884,6 +885,80 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
+
+####Master slave JSON and YAML config format
+Below is master slave configuration example in JSON format. All property names matches with `MasterSlaveServersConfig` and `Config` object property names.
+```json
+{
+   "sentinelServersConfig":{
+      "idleConnectionTimeout":10000,
+      "pingTimeout":1000,
+      "connectTimeout":1000,
+      "timeout":1000,
+      "retryAttempts":3,
+      "retryInterval":1000,
+      "reconnectionTimeout":3000,
+      "failedAttempts":3,
+      "password":null,
+      "subscriptionsPerConnection":5,
+      "clientName":null,
+      "loadBalancer":{
+         "class":"org.redisson.connection.balancer.RoundRobinLoadBalancer"
+      },
+      "slaveSubscriptionConnectionMinimumIdleSize":1,
+      "slaveSubscriptionConnectionPoolSize":25,
+      "slaveConnectionMinimumIdleSize":5,
+      "slaveConnectionPoolSize":100,
+      "masterConnectionMinimumIdleSize":5,
+      "masterConnectionPoolSize":100,
+      "readMode":"SLAVE",
+      "sentinelAddresses":[
+         "//127.0.0.1:26379",
+         "//127.0.0.1:26389"
+      ],
+      "masterName":"mymaster",
+      "database":0
+   },
+   "threads":0,
+   "codec":null,
+   "useLinuxNativeEpoll":false,
+   "eventLoopGroup":null
+}
+```
+
+Below is master slave configuration example in YAML format. All property names matches with `MasterSlaveServersConfig` and `Config` object property names.
+```yaml
+---
+sentinelServersConfig:
+  idleConnectionTimeout: 10000
+  pingTimeout: 1000
+  connectTimeout: 1000
+  timeout: 1000
+  retryAttempts: 3
+  retryInterval: 1000
+  reconnectionTimeout: 3000
+  failedAttempts: 3
+  password: null
+  subscriptionsPerConnection: 5
+  clientName: null
+  loadBalancer: !<org.redisson.connection.balancer.RoundRobinLoadBalancer> {}
+  slaveSubscriptionConnectionMinimumIdleSize: 1
+  slaveSubscriptionConnectionPoolSize: 25
+  slaveConnectionMinimumIdleSize: 5
+  slaveConnectionPoolSize: 100
+  masterConnectionMinimumIdleSize: 5
+  masterConnectionPoolSize: 100
+  readMode: "SLAVE"
+  sentinelAddresses:
+  - "//127.0.0.1:26379"
+  - "//127.0.0.1:26389"
+  masterName: "mymaster"
+  database: 0
+threads: 0
+codec: null
+useLinuxNativeEpoll: false
+eventLoopGroup: null
+```
 
 ##Operations execution
 ####Sync way
