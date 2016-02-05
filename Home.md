@@ -34,7 +34,6 @@ Table of Contents (in active development)
     * [Settings](#master-slave-settings)
     * [JSON and YAML config format](#master-slave-json-and-yaml-config-format)
 * [Operations execution](#operations-execution)
-  * [Sync way](#sync-way)
   * [Async way](#async-way)
   * [Reactive way](#reactive-way)
 * [Data serialization](#data-serialization)
@@ -72,7 +71,8 @@ Table of Contents (in active development)
   * [Operations with nodes](#operations-with-nodes)
 
 ##Overview
-Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. Each Redis server instance can handle up to 1TB RAM.  
+Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. The aim of Redisson is to provide more convenient and easiest way to work with Redis. Each Redis server instance can handle up to 1TB RAM.  
+
 Based on [Netty](http://netty.io/) framework. [Redis](http://redis.io) 2.8+ and JDK 1.6+ compatible.
 ##Configuration
 ##Programmatically configuration
@@ -962,11 +962,25 @@ codec: null
 useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
-
 ##Operations execution
-####Sync way
+Each Redisson object could be reached via `RedissonClient` interface. Here is an example for `RAtomicLong` object:
+```java
+RedissonClient client = Redisson.create(config);
+RAtomicLong longObject = client.getAtomicLong('myLong');
+```
+Onwards you can call a corresponding synchronous method as usual.
+```java
+longObject.compareAndSet(3, 401);
+```
 ####Async way
+Almost every synchronous method has an asynchronous alternative, like:
+```java
+RAtomicLong longObject = client.getAtomicLong('myLong');
+Future<Long> future = longObject.compareAndSetAsync(3, 401);
+```
+
 ####Reactive way
+
 ##Data serialization
 ##Distributed objects
 ####Object
