@@ -978,6 +978,22 @@ Almost every synchronous method has an asynchronous alternative, like:
 RAtomicLong longObject = client.getAtomicLong('myLong');
 Future<Long> future = longObject.compareAndSetAsync(3, 401);
 ```
+Every asynchronous method returns extended `Future` object with ability to add listeners. Thus you can get results in fully non-blocking way.
+```java
+future.addListener(new FutureListener<Long>() {
+    @Override
+    public void operationComplete(Future<Long> future) throws Exception {
+         if (future.isSuccess()) {
+            // get result
+            Long result = future.getNow();
+            // ...
+         } else {
+            // an error has occurred
+            future.cause()
+         }
+    }
+});
+```
 
 ####Reactive way
 
