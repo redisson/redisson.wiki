@@ -991,7 +991,7 @@ future.addListener(new FutureListener<Long>() {
             // ...
          } else {
             // an error has occurred
-            future.cause()
+            Throwable cause = future.cause();
          }
     }
 });
