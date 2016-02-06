@@ -71,7 +71,9 @@ Table of Contents (in active development)
   * [Operations with nodes](#operations-with-nodes)
 
 ##Overview
-Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. The aim of Redisson is to provide more convenient and easiest way to work with Redis. Each Redis server instance can handle up to 1TB RAM.  
+Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. The aim of Redisson is to provide more convenient and easiest way to work with Redis.  
+
+Each Redis server instance can handle up to 1TB RAM.  
 
 Based on [Netty](http://netty.io/) framework. [Redis](http://redis.io) 2.8+ and JDK 1.6+ compatible.
 ##Configuration
