@@ -1,18 +1,3 @@
-Redisson supports follow Redis configurations:
-
-1. [Cluster](http://redis.io/topics/cluster-tutorial)
-2. [Sentinel servers](http://redis.io/topics/sentinel)
-3. [Master/Slave servers](http://redis.io/topics/replication)
-4. [Single server](http://redis.io/topics/config)
-5. [AWS ElastiCache](https://aws.amazon.com/elasticache)
-
-[Settings](https://github.com/mrniko/redisson/wiki/Settings)  
-[Configuration examples](https://github.com/mrniko/redisson/wiki/Config-examples)  
-[Usage examples](https://github.com/mrniko/redisson/wiki/Usage-examples)
-
-
-Table of Contents (in active development)
-=================
 * [Overview](#overview)
 * [Configuration](#configuration)
   * [Programmatically configuration](#programmatically-configuration)
@@ -155,7 +140,7 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 Documentation covers Redis server cluster configuration is [here](http://redis.io/topics/cluster-tutorial). Minimal cluster configuration requires to contain at least three master nodes. Cluster connection mode activated by follow line:  
 `ClusterServersConfig clusterConfig = config.useClusterServers();`  
 
-`ClusterServersConfig` object has follow settings:
+`ClusterServersConfig` settings listed below:
 
 #####addNodeAddress
 Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
@@ -321,9 +306,9 @@ eventLoopGroup: null
 
 ####Elasticache mode
 ####Elasticache settings
-Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line: `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
+Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line:  `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
 
-`ElasticacheServersConfig` has follow settings:
+`ElasticacheServersConfig` settings listed below:
 
 #####addNodeAddress
 Add Redis cluster node address in `host:port` format. Multiple nodes at once could be added.
@@ -489,7 +474,7 @@ eventLoopGroup: null
 Documentation covers Redis single server configuration is [here](http://redis.io/topics/config). Single server connection mode activated by follow line:  
 `SingleServerConfig clusterConfig = config.useSingleServer();`  
 
-`SingleServerConfig` has follow settings:
+`SingleServerConfig` settings listed below:
 
 #####address
 Redis server address in `host:port` format.
@@ -640,7 +625,7 @@ eventLoopGroup: null
 Documentation covers Redis server sentinel configuration is [here](http://redis.io/topics/sentinel). Cluster connection mode activated by follow line:  
 `SentinelServersConfig clusterConfig = config.useSentinelServers();`  
 
-`SentinelServersConfig` has follow settings:
+`SentinelServersConfig` settings listed below:
 
 #####masterName
 
@@ -804,7 +789,7 @@ eventLoopGroup: null
 Documentation covers Redis server master/slave configuration is [here](http://redis.io/topics/replication). Master slave connection mode activated by follow line:  
 `MasterSlaveServersConfig clusterConfig = config.useMasterSlaveServers();`  
 
-`MasterSlaveServersConfig` has follow settings:
+`MasterSlaveServersConfig` settings listed below:
 
 #####masterAddress
 
