@@ -965,7 +965,8 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 ##Operations execution
-Each Redisson object could be reached via `RedissonClient` interface. Here is an example for `RAtomicLong` object:
+Each Redisson object with synchronous/asynchronous methods could be reached via `RedissonClient` interface. Reactive methods could be reached via `RedissonReactiveClient` interface.  
+Here is an example for `RAtomicLong` object:
 ```java
 RedissonClient client = Redisson.create(config);
 RAtomicLong longObject = client.getAtomicLong('myLong');
@@ -975,19 +976,20 @@ Onwards you can call a corresponding synchronous method as usual.
 longObject.compareAndSet(3, 401);
 ```
 ####Async way
-Almost every synchronous method has an asynchronous alternative, like:
+Almost every Redisson object extends an Asynchronous interface with asynchronous methods which are mirrors synchronous methods. Like this:
 ```java
-RAtomicLong longObject = client.getAtomicLong('myLong');
-Future<Long> future = longObject.compareAndSetAsync(3, 401);
+// RAtomicLong extends RAtomicLongAsync
+RAtomicLongAsync longObject = client.getAtomicLong("myLong");
+Future<Boolean> future = longObject.compareAndSetAsync(1, 401);
 ```
-Every asynchronous method returns extended `Future` object with ability to add listeners. Thus you can get results in fully non-blocking way.
+Asynchronous method returns extended `Future` object with ability to add listeners to it. Thus you can get results in fully non-blocking way.
 ```java
-future.addListener(new FutureListener<Long>() {
+future.addListener(new FutureListener<Boolean>() {
     @Override
-    public void operationComplete(Future<Long> future) throws Exception {
+    public void operationComplete(Future<Boolean> future) throws Exception {
          if (future.isSuccess()) {
             // get result
-            Long result = future.getNow();
+            Boolean result = future.getNow();
             // ...
          } else {
             // an error has occurred
@@ -996,9 +998,16 @@ future.addListener(new FutureListener<Long>() {
     }
 });
 ```
-
 ####Reactive way
+Redisson supports Reactive approach via new [Reactive Streams](http://reactive-streams.org) Standard implementation based on famous [Reactor](http://projectreactor.io) project. Reactive objects are available via separate api through `RedissonReactiveClient` interface:
+```java
+RedissonReactiveClient client = Redisson.createReactive(config);
+RAtomicLongReactive longObject = client.getAtomicLong("myLong");
 
+Publisher<Boolean> csPublisher = longObject.compareAndSet(10, 91);
+
+Publisher<Long> getPublisher = longObject.get();
+```
 ##Data serialization
 ##Distributed objects
 ####Object
