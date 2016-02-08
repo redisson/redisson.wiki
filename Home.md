@@ -1,5 +1,5 @@
-* [1. Overview](../1.-Overview)
-* [2. Configuration](../2.-configuration)
+* [1. Overview](/1.-Overview)
+* [2. Configuration](/2.-configuration)
   * [2.1. Programmatically configuration](../2.-configuration/#21-programmatically-configuration)
   * [2.2. Declaratively configuration](../2.-configuration/#22-declaratively-configuration)
   * [2.3. Common settings](../2.-configuration/#23-common-settings)
