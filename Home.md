@@ -63,7 +63,7 @@ Each Redis server instance can handle up to 1TB RAM.
 
 Based on [Netty](http://netty.io/) framework. [Redis](http://redis.io) 2.8+ and JDK 1.6+ compatible.
 ##2. Configuration
-##2.1. Programmatically configuration
+###2.1. Programmatically configuration
 Programmatic configuration performed by `Config` object instance. For example:  
 ```java
 Config config = new Config();
@@ -71,7 +71,7 @@ config.setUseLinuxNativeEpoll(true);
 config.useClusterServers()
       .addNodeAddress("127.0.0.1:7181");
 ```
-##2.2. Declaratively configuration
+###2.2. Declaratively configuration
 
 Redisson configuration could be loaded from JSON or YAML format.  
 In order to read configuration from JSON use `Config.fromJSON` method by pointing config source:  
@@ -96,7 +96,7 @@ Config config = new Config();
 // ... many settings are set here
 String jsonFormat = config.toYAML();
 ```
-##2.3. Common settings
+###2.3. Common settings
 
 Follow settings are belong to `org.redisson.Config` object and common for all modes:
 
@@ -135,7 +135,7 @@ Default value: `false`
 Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
-####2.4. Cluster mode
+###2.4. Cluster mode
 Programmatic config example:  
 ```java
 Config config = new Config();
@@ -314,7 +314,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 
-####2.5. Elasticache mode
+###2.5. Elasticache mode
 Programmatic config example:
 ```java
 Config config = new Config();
@@ -489,7 +489,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 
-####2.6. Single instance mode
+###2.6. Single instance mode
 Programmatic config example:  
 ```java
 // connects to 127.0.0.1:6379 by default
@@ -648,7 +648,7 @@ codec: null
 useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
-####2.7. Sentinel mode
+###2.7. Sentinel mode
 Programmatic config example:  
 ```java
 Config config = new Config();
@@ -822,7 +822,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 
-####2.8. Master slave mode
+###2.8. Master slave mode
 Programmatic config example:  
 ```java
 Config config = new Config();
@@ -1010,7 +1010,7 @@ Onwards you can call a corresponding synchronous method as usual.
 ```java
 longObject.compareAndSet(3, 401);
 ```
-####3.1. Async way
+###3.1. Async way
 Almost every Redisson object extends an Asynchronous interface with asynchronous methods which are mirrors synchronous methods. Like this:
 ```java
 // RAtomicLong extends RAtomicLongAsync
@@ -1033,7 +1033,7 @@ future.addListener(new FutureListener<Boolean>() {
     }
 });
 ```
-####3.2. Reactive way
+###3.2. Reactive way
 Redisson supports Reactive approach via new [Reactive Streams](http://reactive-streams.org) Standard implementation based on famous [Reactor](http://projectreactor.io) project. Reactive objects are available via separate api through `RedissonReactiveClient` interface:
 ```java
 RedissonReactiveClient client = Redisson.createReactive(config);
@@ -1059,7 +1059,7 @@ Codec class name| Description
 `org.redisson.client.codec.StringCodec`| String codec  
 `org.redisson.client.codec.LongCodec`| Long codec  
 ##5. Distributed objects
-####5.1. Object
+###5.1. Object
 `RBucket` object is an universal holder for any type of object.
 ```java
 RBucket<AnyObject> bucket = redisson.getBucket("anyObject");
@@ -1070,7 +1070,7 @@ bucket.trySet(new AnyObject(3));
 bucket.compareAndSet(new AnyObject(4), new AnyObject(5));
 bucket.getAndSet(new AnyObject(6));
 ```
-####5.2. BitSet
+###5.2. BitSet
 ```java
 RBitSet set = redisson.getBitSet("simpleBitset");
 set.set(0, true);
@@ -1079,7 +1079,7 @@ set.clear(0);
 set.addAsync("e");
 set.xor("anotherBitset");
 ```
-####5.3. Lock
+###5.3. Lock
 Reentrant Lock with ttl support.
 ```java
 Redisson redisson = Redisson.create();
@@ -1098,9 +1098,9 @@ boolean res = lock.tryLock(100, 10, TimeUnit.SECONDS);
 ...
 lock.unlock();
 ```
-####5.4. MultiLock
+###5.4. MultiLock
 TODO
-####5.5. ReadWriteLock
+###5.5. ReadWriteLock
 Reentrant ReadWriteLock with ttl support. Many ReadLock owners and only one WriteLock owner are allowed.
 ```java
 RReadWriteLock rwlock = redisson.getLock("anyRWLock");
@@ -1123,7 +1123,7 @@ boolean res = rwlock.writeLock().tryLock(100, 10, TimeUnit.SECONDS);
 ...
 lock.unlock();
 ```
-####5.6. Semaphore
+###5.6. Semaphore
 ```java
 RSemaphore semaphore = redisson.getSemaphore("semaphore");
 semaphore.acquire();
@@ -1133,21 +1133,21 @@ semaphore.tryAcquire(23, TimeUnit.SECONDS);
 semaphore.release(10);
 semaphore.release();
 ```
-####5.7. AtomicLong
+###5.7. AtomicLong
 ```java
 RAtomicLong atomicLong = redisson.getAtomicLong("myAtomicLong");
 atomicLong.set(3);
 atomicLong.incrementAndGet();
 atomicLong.get();
 ```
-####5.8. AtomicDouble
+###5.8. AtomicDouble
 ```java
 RAtomicDouble atomicDouble = redisson.getAtomicDouble("myAtomicDouble");
 atomicDouble.set(2.81);
 atomicDouble.addAndGet(4.11);
 atomicDouble.get();
 ```
-####5.9. CountDownLatch
+###5.9. CountDownLatch
 ```java
 RCountDownLatch latch = redisson.getCountDownLatch("anyCountDownLatch");
 latch.trySetCount(1);
@@ -1157,7 +1157,7 @@ latch.await();
 RCountDownLatch latch = redisson.getCountDownLatch("anyCountDownLatch");
 latch.countDown();
 ```
-####5.10. Topic
+###5.10. Topic
 Redisson implements Publish / Subscribe functions via `RTopic` objects.
 ```java
 RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
@@ -1172,7 +1172,7 @@ topic.addListener(new MessageListener<SomeObject>() {
 RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
 long clientsReceivedMessage = topic.publish(new SomeObject());
 ```
-#####5.10.1. Topic pattern
+####5.10.1. Topic pattern
 ```java
 // subscribe to all topics by `topic1.*` pattern
 RPatternTopicAsync<Message> topic1 = redisson.getTopicPattern("topic1.*");
@@ -1183,7 +1183,7 @@ int listenerId = topic1.addListener(new PatternMessageListener<Message>() {
     }
 });
 ```
-####5.11. Bloom filter
+###5.11. Bloom filter
 ```java
 RBloomFilter<SomeObject> bloomFilter = redisson.getBloomFilter("sample");
 // initialize bloom filter with 
@@ -1195,7 +1195,7 @@ bloomFilter.add(new SomeObject("field5Value", "field8Value"));
 bloomFilter.contains(new SomeObject("field1Value", "field8Value"));
 ```
 ##6. Distributed collections
-####6.1. Map
+###6.1. Map
 ```java
 RMap<String, SomeObject> map = redisson.getMap("anyMap");
 SomeObject prevObject = map.put("123", new SomeObject());
@@ -1211,7 +1211,7 @@ Future<Void> fastPutAsyncFuture = map.fastPutAsync("321");
 map.fastPutAsync("321", new SomeObject());
 map.fastRemoveAsync("321");
 ```
-#####6.1.1. Map eviction
+####6.1.1. Map eviction
 ```java
 RMapCache<String, SomeObject> map = redisson.getMapCache("anyMap");
 // ttl = 10 minutes, 
@@ -1224,19 +1224,19 @@ map.putIfAbsent("key2", new SomeObject(), 3, TimeUnit.SECONDS);
 // ttl = 40 seconds, maxIdleTime = 10 seconds
 map.putIfAbsent("key2", new SomeObject(), 40, TimeUnit.SECONDS, 10, TimeUnit.SECONDS);
 ```
-####6.2. Set
+###6.2. Set
 ```java
 RSet<SomeObject> set = redisson.getSet("anySet");
 set.add(new SomeObject());
 set.remove(new SomeObject());
 ```
-#####6.2.1. Set eviction
+####6.2.1. Set eviction
 ```java
 RSetCache<SomeObject> set = redisson.getSetCache("anySet");
 // ttl = 10 seconds
 set.add(new SomeObject(), 10, TimeUnit.SECONDS);
 ```
-####6.3. SortedSet
+###6.3. SortedSet
 Set collection. Uses comparator to sort elements and keep uniqueness.
 ```java
 RSortedSet<Integer> set = redisson.getSortedSet("anySet");
@@ -1248,7 +1248,7 @@ set.add(2);
 set.removeAsync(0);
 set.addAsync(5);
 ```
-####6.4. ScoredSortedSet
+###6.4. ScoredSortedSet
 Set collection. Sorts elements by score defined during element insertion. Keeps elements uniqueness via element state comparison.
 ```java
 RScoredSortedSet<SomeObject> set = redisson.getScoredSortedSet("simple");
@@ -1263,7 +1263,7 @@ set.pollLast();
 int index = set.rank(new SomeObject(g, d)); // get element index
 Double score = set.getScore(new SomeObject(g, d)); // get element score
 ```
-####6.5. LexSortedSet
+###6.5. LexSortedSet
 Set collection for String objects only with lexicographical ordering.
 ```java
 RLexSortedSet set = redisson.getLexSortedSet("simple");
@@ -1275,21 +1275,21 @@ set.lexRangeTail("d", false);
 set.lexCountHead("e");
 set.lexRange("d", true, "z", false);
 ```
-####6.6. List
+###6.6. List
 ```java
 RList<SomeObject> list = redisson.getList("anyList");
 list.add(new SomeObject());
 list.get(0);
 list.remove(new SomeObject());
 ```
-####6.7. Queue
+###6.7. Queue
 ```java
 RQueue<SomeObject> queue = redisson.getQueue("anyQueue");
 queue.add(new SomeObject());
 SomeObject obj = queue.peek();
 SomeObject someObj = queue.poll();
 ```
-####6.8. Deque
+###6.8. Deque
 ```java
 RDeque<SomeObject> queue = redisson.getDeque("anyDeque");
 queue.addFirst(new SomeObject());
@@ -1297,14 +1297,14 @@ queue.addLast(new SomeObject());
 SomeObject obj = queue.removeFirst();
 SomeObject someObj = queue.removeLast();
 ```
-####6.9. Blocking Queue
+###6.9. Blocking Queue
 ```java
 RBlockingQueue<SomeObject> queue = redisson.getBlockingQueue("anyQueue");
 queue.offer(new SomeObject(), 12, TimeUnit.SECONDS);
 SomeObject obj = queue.peek();
 SomeObject someObj = queue.poll();
 ```
-####6.10. Blocking Deque
+###6.10. Blocking Deque
 ```java
 RBlockingDeque<Integer> deque = redisson.getBlockingDeque("anyDeque");
 deque.putFirst(1);
@@ -1313,7 +1313,7 @@ Integer firstValue = queue.takeFirst();
 Integer lastValue = queue.takeLast();
 ```
 ##7. Additional features
-####7.1. Operations with Keys
+###7.1. Operations with Keys
 Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
 ``` java
 RKeys keys = redisson.getKeys();
@@ -1324,9 +1324,9 @@ keys.delete("obj1", "obj2", "obj3");
 keys.deleteByPattern("test?");
 keys.randomKey();
 ```
-####7.2. Operations with nodes
+###7.2. Operations with nodes
 __TODO__
-####7.3. Execution batches of commands
+###7.3. Execution batches of commands
 ```java
 RBatch batch = redisson.createBatch();
 batch.getMap("test").fastPutAsync("1", "2");
@@ -1337,7 +1337,7 @@ batch.getAtomicLongAsync("counter").incrementAndGetAsync();
 
 List<?> res = batch.execute();
 ```
-####7.4. Scripting
+###7.4. Scripting
 ```java
 redisson.getBucket("foo").set("bar");
 String r = redisson.getScript().eval(Mode.READ_ONLY, 
@@ -1354,9 +1354,9 @@ Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY,
    "282297a0228f48cd3fc6a55de6316f31422f5d17", 
    RScript.ReturnType.VALUE, Collections.emptyList());
 ```
-####7.5. Spring cache integration
+###7.5. Spring cache integration
 __TODO__
-####7.6. Low level Redis client
+###7.6. Low level Redis client
 Redisson uses high-perfomance async and lock-free Redis client. You may use it if you want to do something not yet implemented by Redisson. It support both async and sync modes. Here is [all commands](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/client/protocol/RedisCommands.java) for client. But you may create any other command with `RedisCommand` object.
 ``` java
 RedisClient client = new RedisClient("localhost", 6379);
