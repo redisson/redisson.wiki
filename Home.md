@@ -1084,17 +1084,17 @@ semaphore.release();
 ```
 ####AtomicLong
 ```java
-RAtomicDouble atomicDouble = redisson.getAtomicLong("anyAtomicLong");
-atomicDouble.set(2.81);
-atomicDouble.addAndGet(4.11);
-atomicDouble.get();
-```
-####AtomicDouble
-```java
-RAtomicLong atomicLong = redisson.getAtomicLong("anyAtomicLong");
+RAtomicLong atomicLong = redisson.getAtomicLong("myAtomicLong");
 atomicLong.set(3);
 atomicLong.incrementAndGet();
 atomicLong.get();
+```
+####AtomicDouble
+```java
+RAtomicDouble atomicDouble = redisson.getAtomicDouble("myAtomicDouble");
+atomicDouble.set(2.81);
+atomicDouble.addAndGet(4.11);
+atomicDouble.get();
 ```
 ####CountDownLatch
 ```java
