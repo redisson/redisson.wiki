@@ -1,69 +1,69 @@
-* [Overview](#overview)
-* [Configuration](#configuration)
-  * [Programmatically configuration](#programmatically-configuration)
-  * [Declaratively configuration](#declaratively-configuration)
-  * [Common settings](#common-settings)
-  * [Cluster mode](#cluster-mode)
-    * [Settings](#cluster-settings)
-    * [JSON and YAML config format](#cluster-json-and-yaml-config-format)
-  * [Elasticache mode](#elasticache-mode)
-    * [Settings](#elasticache-settings)
-    * [JSON and YAML config format](#elasticache-json-and-yaml-config-format)
-  * [Single instance mode](#single-instance-mode)
-    * [Settings](#single-instance-settings)
-    * [JSON and YAML config format](#single-instance-json-and-yaml-config-format)
-  * [Sentinel mode](#sentinel-mode)
-    * [Settings](#sentinel-settings)
-    * [JSON and YAML config format](#sentinel-json-and-yaml-config-format)
-  * [Master slave mode](#master-slave-mode)
-    * [Settings](#master-slave-settings)
-    * [JSON and YAML config format](#master-slave-json-and-yaml-config-format)
-* [Operations execution](#operations-execution)
-  * [Async way](#async-way)
-  * [Reactive way](#reactive-way)
-* [Data serialization](#data-serialization)
-* [Distributed objects](#distributed-objects)
-  * [Object](#object)
-  * [BitSet](#bitset)
-  * [Lock](#lock)
-  * [MultiLock](#multilock)
-  * [ReadWriteLock](#readwritelock)
-  * [Semaphore](#semaphore)
-  * [AtomicLong](#atomiclong)
-  * [AtomicDouble](#atomicdouble)
-  * [CountDownLatch](#countdownlatch)
-  * [Topic](#topic)
-    * [Pattern](#topic-pattern)
-  * [Bloom filter](#bloom-filter)
-* [Distributed collections](#distributed-collections)
-  * [Map](#map)
-    * [Eviction](#map-eviction)
-  * [Set](#set)
-    * [Eviction](#set-eviction)
-  * [SortedSet](#sortedset)
-  * [ScoredSortedSet](#scoredsortedset)
-  * [LexSortedSet](#lexsortedset)
-  * [List](#list)
-  * [Queue](#queue)
-  * [Deque](#deque)
-  * [Blocking Queue](#blocking-queue)
-  * [Blocking Deque](#blocking-deque)
-* [Additional features](#additional-features)
-  * [Operations with Keys](#operations-with-keys)
-  * [Operations with nodes](#operations-with-nodes)
-  * [Execution batches of commands](#execution-batches-of-commands)
-  * [Scripting](#scripting)
-  * [Spring cache integration](#spring-cache-integration)
-  * [Low level Redis client](#low-level-redis-client)
+* [1. Overview](#1-overview)
+* [2. Configuration](#2-configuration)
+  * [2.1. Programmatically configuration](#21-programmatically-configuration)
+  * [2.2. Declaratively configuration](#22-declaratively-configuration)
+  * [2.3. Common settings](#23-common-settings)
+  * [2.4. Cluster mode](#24-cluster-mode)
+    * [2.4.1. Settings](#241-cluster-settings)
+    * [2.4.2. JSON and YAML config format](#242-cluster-json-and-yaml-config-format)
+  * [2.5. Elasticache mode](#25-elasticache-mode)
+    * [2.5.1. Settings](#251-elasticache-settings)
+    * [2.5.2. JSON and YAML config format](#252-elasticache-json-and-yaml-config-format)
+  * [2.6. Single instance mode](#26-single-instance-mode)
+    * [2.6.1. Settings](#261-single-instance-settings)
+    * [2.6.2. JSON and YAML config format](#262-single-instance-json-and-yaml-config-format)
+  * [2.7. Sentinel mode](#27-sentinel-mode)
+    * [2.7.1. Settings](#271-sentinel-settings)
+    * [2.7.2. JSON and YAML config format](#272-sentinel-json-and-yaml-config-format)
+  * [2.8. Master slave mode](#28-master-slave-mode)
+    * [2.8.1. Settings](#281-master-slave-settings)
+    * [2.8.2. JSON and YAML config format](#282-master-slave-json-and-yaml-config-format)
+* [3. Operations execution](#3-operations-execution)
+  * [3.1. Async way](#31-async-way)
+  * [3.2. Reactive way](#32-reactive-way)
+* [4. Data serialization](#4-data-serialization)
+* [5. Distributed objects](#5-distributed-objects)
+  * [5.1. Object](#51-object)
+  * [5.2. BitSet](#52-bitset)
+  * [5.3. Lock](#53-lock)
+  * [5.4. MultiLock](#54-multilock)
+  * [5.5. ReadWriteLock](#55-readwritelock)
+  * [5.6. Semaphore](#56-semaphore)
+  * [5.7. AtomicLong](#57-atomiclong)
+  * [5.8. AtomicDouble](#58-atomicdouble)
+  * [5.9. CountDownLatch](#59-countdownlatch)
+  * [5.10. Topic](#510-topic)
+    * [5.10.1. Pattern](#5101-topic-pattern)
+  * [5.11. Bloom filter](#511-bloom-filter)
+* [6. Distributed collections](#6-distributed-collections)
+  * [6.1. Map](#61-map)
+    * [6.1.1. Eviction](#611-map-eviction)
+  * [6.2. Set](#62-set)
+    * [6.2.1. Eviction](#621-set-eviction)
+  * [6.3. SortedSet](#63-sortedset)
+  * [6.4. ScoredSortedSet](#64-scoredsortedset)
+  * [6.5. LexSortedSet](#65-lexsortedset)
+  * [6.6. List](#66-list)
+  * [6.7. Queue](#67-queue)
+  * [6.8. Deque](#68-deque)
+  * [6.9. Blocking Queue](#69-blocking-queue)
+  * [6.10. Blocking Deque](#610-blocking-deque)
+* [7. Additional features](#7-additional-features)
+  * [7.1. Operations with Keys](#71-operations-with-keys)
+  * [7.2. Operations with nodes](#72-operations-with-nodes)
+  * [7.3. Execution batches of commands](#73-execution-batches-of-commands)
+  * [7.4. Scripting](#74-scripting)
+  * [7.5. Spring cache integration](#75-spring-cache-integration)
+  * [7.6. Low level Redis client](#76-low-level-redis-client)
 
-##Overview
+##1. Overview
 Redisson is bigger than java Redis client it's a framework for handling familiar java objects backed by in-memory  Redis server. The aim of Redisson is to provide more convenient and easiest way to work with Redis.  
 
 Each Redis server instance can handle up to 1TB RAM.  
 
 Based on [Netty](http://netty.io/) framework. [Redis](http://redis.io) 2.8+ and JDK 1.6+ compatible.
-##Configuration
-##Programmatically configuration
+##2. Configuration
+##2.1. Programmatically configuration
 Programmatic configuration performed by `Config` object instance. For example:  
 ```java
 Config config = new Config();
@@ -71,7 +71,7 @@ config.setUseLinuxNativeEpoll(true);
 config.useClusterServers()
       .addNodeAddress("127.0.0.1:7181");
 ```
-##Declaratively configuration
+##2.2. Declaratively configuration
 
 Redisson configuration could be loaded from JSON or YAML format.  
 In order to read configuration from JSON use `Config.fromJSON` method by pointing config source:  
@@ -96,7 +96,7 @@ Config config = new Config();
 // ... many settings are set here
 String jsonFormat = config.toYAML();
 ```
-##Common settings
+##2.3. Common settings
 
 Follow settings are belong to `org.redisson.Config` object and common for all modes:
 
@@ -135,7 +135,7 @@ Default value: `false`
 Activates an unix socket if servers binded to loopback interface. Also used for epoll transport activation.
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
-####Cluster mode
+####2.4. Cluster mode
 Programmatic config example:  
 ```java
 Config config = new Config();
@@ -146,7 +146,7 @@ config.useClusterServers()
 
 Redisson redisson = Redisson.create(config);
 ```
-####Cluster settings
+####2.4.1. Cluster settings
 Documentation covers Redis server cluster configuration is [here](http://redis.io/topics/cluster-tutorial). Minimal cluster configuration requires to contain at least three master nodes. Cluster connection mode activated by follow line:  
 `ClusterServersConfig clusterConfig = config.useClusterServers();`  
 
@@ -240,7 +240,7 @@ Default value: `null`
 
 Name of client connection
 
-####Cluster JSON and YAML config format
+####2.4.2. Cluster JSON and YAML config format
 Below is cluster configuration example in JSON format. All property names matches with `ClusterServersConfig` and `Config` object property names.
 ```json
 {
@@ -314,7 +314,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 
-####Elasticache mode
+####2.5. Elasticache mode
 Programmatic config example:
 ```java
 Config config = new Config();
@@ -325,7 +325,7 @@ config.useElasticacheServers()
 
 Redisson redisson = Redisson.create(config);
 ```
-####Elasticache settings
+####2.5.1. Elasticache settings
 Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line:  `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
 
 `ElasticacheServersConfig` settings listed below:
@@ -413,7 +413,7 @@ Default value: `null`
 
 Name of client connection
 
-####Elasticache JSON and YAML config format
+####2.5.2. Elasticache JSON and YAML config format
 Below is elasticache configuration example in JSON format. All property names matches with `ElasticacheServersConfig` and `Config` object property names.
 ```json
 {
@@ -489,7 +489,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 
-####Single instance mode
+####2.6. Single instance mode
 Programmatic config example:  
 ```java
 // connects to 127.0.0.1:6379 by default
@@ -499,7 +499,7 @@ Config config = new Config();
 config.useSingleServer().setAddress("myredisserver:6379");
 Redisson redisson = Redisson.create(config);
 ```
-####Single instance settings
+####2.6.1. Single instance settings
 Documentation covers Redis single server configuration is [here](http://redis.io/topics/config). Single server connection mode activated by follow line:  
 `SingleServerConfig clusterConfig = config.useSingleServer();`  
 
@@ -585,7 +585,7 @@ Default value: `null`
 
 Name of client connection
 
-####Single instance JSON and YAML config format
+####2.6.2. Single instance JSON and YAML config format
 Below is single instance configuration example in JSON format. All property names matches with `SingleServerConfig` and `Config` object property names.
 ```json
 {
@@ -648,7 +648,7 @@ codec: null
 useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
-####Sentinel mode
+####2.7. Sentinel mode
 Programmatic config example:  
 ```java
 Config config = new Config();
@@ -659,7 +659,7 @@ config.useSentinelServers()
 
 Redisson redisson = Redisson.create(config);
 ```
-####Sentinel settings
+####2.7.1. Sentinel settings
 
 Documentation covers Redis server sentinel configuration is [here](http://redis.io/topics/sentinel). Cluster connection mode activated by follow line:  
 `SentinelServersConfig clusterConfig = config.useSentinelServers();`  
@@ -748,7 +748,7 @@ Subscriptions per Redis connection limit
 Default value: `null`
 
 Name of client connection
-####Sentinel JSON and YAML config format
+####2.7.2. Sentinel JSON and YAML config format
 Below is sentinel configuration example in JSON format. All property names matches with `SentinelServersConfig` and `Config` object property names.
 ```json
 {
@@ -822,7 +822,7 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 
-####Master slave mode
+####2.8. Master slave mode
 Programmatic config example:  
 ```java
 Config config = new Config();
@@ -833,7 +833,7 @@ config.useMasterSlaveServers()
 
 Redisson redisson = Redisson.create(config);
 ```
-####Master slave settings
+####2.8.1. Master slave settings
 
 Documentation covers Redis server master/slave configuration is [here](http://redis.io/topics/replication). Master slave connection mode activated by follow line:  
 `MasterSlaveServersConfig clusterConfig = config.useMasterSlaveServers();`  
@@ -923,7 +923,7 @@ Default value: `null`
 
 Name of client connection
 
-####Master slave JSON and YAML config format
+####2.8.2. Master slave JSON and YAML config format
 Below is master slave configuration example in JSON format. All property names matches with `MasterSlaveServersConfig` and `Config` object property names.
 ```json
 {
@@ -999,7 +999,7 @@ codec: null
 useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
-##Operations execution
+##3. Operations execution
 Each Redisson object with synchronous/asynchronous methods could be reached via `RedissonClient` interface. Reactive methods could be reached via `RedissonReactiveClient` interface.  
 Here is an example for `RAtomicLong` object:
 ```java
@@ -1010,7 +1010,7 @@ Onwards you can call a corresponding synchronous method as usual.
 ```java
 longObject.compareAndSet(3, 401);
 ```
-####Async way
+####3.1. Async way
 Almost every Redisson object extends an Asynchronous interface with asynchronous methods which are mirrors synchronous methods. Like this:
 ```java
 // RAtomicLong extends RAtomicLongAsync
@@ -1033,7 +1033,7 @@ future.addListener(new FutureListener<Boolean>() {
     }
 });
 ```
-####Reactive way
+####3.2. Reactive way
 Redisson supports Reactive approach via new [Reactive Streams](http://reactive-streams.org) Standard implementation based on famous [Reactor](http://projectreactor.io) project. Reactive objects are available via separate api through `RedissonReactiveClient` interface:
 ```java
 RedissonReactiveClient client = Redisson.createReactive(config);
@@ -1043,7 +1043,7 @@ Publisher<Boolean> csPublisher = longObject.compareAndSet(10, 91);
 
 Publisher<Long> getPublisher = longObject.get();
 ```
-##Data serialization
+##4. Data serialization
 Data serialization is extensively used by Redisson to marshall and unmarshall bytes received or sent over network link with Redis server. Many popular codecs are available for usage:  
 
 Codec class name| Description
@@ -1058,8 +1058,8 @@ Codec class name| Description
 `org.redisson.codec.SnappyCodec`| [Snappy](https://github.com/xerial/snappy-java) compression codec  
 `org.redisson.client.codec.StringCodec`| String codec  
 `org.redisson.client.codec.LongCodec`| Long codec  
-##Distributed objects
-####Object
+##5. Distributed objects
+####5.1. Object
 `RBucket` object is an universal holder for any type of object.
 ```java
 RBucket<AnyObject> bucket = redisson.getBucket("anyObject");
@@ -1070,7 +1070,7 @@ bucket.trySet(new AnyObject(3));
 bucket.compareAndSet(new AnyObject(4), new AnyObject(5));
 bucket.getAndSet(new AnyObject(6));
 ```
-####BitSet
+####5.2. BitSet
 ```java
 RBitSet set = redisson.getBitSet("simpleBitset");
 set.set(0, true);
@@ -1079,7 +1079,7 @@ set.clear(0);
 set.addAsync("e");
 set.xor("anotherBitset");
 ```
-####Lock
+####5.3. Lock
 Reentrant Lock with ttl support.
 ```java
 Redisson redisson = Redisson.create();
@@ -1098,7 +1098,9 @@ boolean res = lock.tryLock(100, 10, TimeUnit.SECONDS);
 ...
 lock.unlock();
 ```
-####ReadWriteLock
+####5.4. MultiLock
+TODO
+####5.5. ReadWriteLock
 Reentrant ReadWriteLock with ttl support. Many ReadLock owners and only one WriteLock owner are allowed.
 ```java
 RReadWriteLock rwlock = redisson.getLock("anyRWLock");
@@ -1121,7 +1123,7 @@ boolean res = rwlock.writeLock().tryLock(100, 10, TimeUnit.SECONDS);
 ...
 lock.unlock();
 ```
-####Semaphore
+####5.6. Semaphore
 ```java
 RSemaphore semaphore = redisson.getSemaphore("semaphore");
 semaphore.acquire();
@@ -1131,21 +1133,21 @@ semaphore.tryAcquire(23, TimeUnit.SECONDS);
 semaphore.release(10);
 semaphore.release();
 ```
-####AtomicLong
+####5.7. AtomicLong
 ```java
 RAtomicLong atomicLong = redisson.getAtomicLong("myAtomicLong");
 atomicLong.set(3);
 atomicLong.incrementAndGet();
 atomicLong.get();
 ```
-####AtomicDouble
+####5.8. AtomicDouble
 ```java
 RAtomicDouble atomicDouble = redisson.getAtomicDouble("myAtomicDouble");
 atomicDouble.set(2.81);
 atomicDouble.addAndGet(4.11);
 atomicDouble.get();
 ```
-####CountDownLatch
+####5.9. CountDownLatch
 ```java
 RCountDownLatch latch = redisson.getCountDownLatch("anyCountDownLatch");
 latch.trySetCount(1);
@@ -1155,7 +1157,7 @@ latch.await();
 RCountDownLatch latch = redisson.getCountDownLatch("anyCountDownLatch");
 latch.countDown();
 ```
-####Topic
+####5.10. Topic
 Redisson implements Publish / Subscribe functions via `RTopic` objects.
 ```java
 RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
@@ -1170,7 +1172,7 @@ topic.addListener(new MessageListener<SomeObject>() {
 RTopic<SomeObject> topic = redisson.getTopic("anyTopic");
 long clientsReceivedMessage = topic.publish(new SomeObject());
 ```
-#####Topic pattern
+#####5.10.1. Topic pattern
 ```java
 // subscribe to all topics by `topic1.*` pattern
 RPatternTopicAsync<Message> topic1 = redisson.getTopicPattern("topic1.*");
@@ -1181,7 +1183,7 @@ int listenerId = topic1.addListener(new PatternMessageListener<Message>() {
     }
 });
 ```
-####Bloom filter
+####5.11. Bloom filter
 ```java
 RBloomFilter<SomeObject> bloomFilter = redisson.getBloomFilter("sample");
 // initialize bloom filter with 
@@ -1192,8 +1194,8 @@ bloomFilter.add(new SomeObject("field1Value", "field2Value"));
 bloomFilter.add(new SomeObject("field5Value", "field8Value"));
 bloomFilter.contains(new SomeObject("field1Value", "field8Value"));
 ```
-##Distributed collections
-####Map
+##6. Distributed collections
+####6.1. Map
 ```java
 RMap<String, SomeObject> map = redisson.getMap("anyMap");
 SomeObject prevObject = map.put("123", new SomeObject());
@@ -1209,7 +1211,7 @@ Future<Void> fastPutAsyncFuture = map.fastPutAsync("321");
 map.fastPutAsync("321", new SomeObject());
 map.fastRemoveAsync("321");
 ```
-#####Map eviction
+#####6.1.1. Map eviction
 ```java
 RMapCache<String, SomeObject> map = redisson.getMapCache("anyMap");
 // ttl = 10 minutes, 
@@ -1222,19 +1224,19 @@ map.putIfAbsent("key2", new SomeObject(), 3, TimeUnit.SECONDS);
 // ttl = 40 seconds, maxIdleTime = 10 seconds
 map.putIfAbsent("key2", new SomeObject(), 40, TimeUnit.SECONDS, 10, TimeUnit.SECONDS);
 ```
-####Set
+####6.2. Set
 ```java
 RSet<SomeObject> set = redisson.getSet("anySet");
 set.add(new SomeObject());
 set.remove(new SomeObject());
 ```
-#####Set eviction
+#####6.2.1. Set eviction
 ```java
 RSetCache<SomeObject> set = redisson.getSetCache("anySet");
 // ttl = 10 seconds
 set.add(new SomeObject(), 10, TimeUnit.SECONDS);
 ```
-####SortedSet
+####6.3. SortedSet
 Set collection. Uses comparator to sort elements and keep uniqueness.
 ```java
 RSortedSet<Integer> set = redisson.getSortedSet("anySet");
@@ -1246,7 +1248,7 @@ set.add(2);
 set.removeAsync(0);
 set.addAsync(5);
 ```
-####ScoredSortedSet
+####6.4. ScoredSortedSet
 Set collection. Sorts elements by score defined during element insertion. Keeps elements uniqueness via element state comparison.
 ```java
 RScoredSortedSet<SomeObject> set = redisson.getScoredSortedSet("simple");
@@ -1261,7 +1263,7 @@ set.pollLast();
 int index = set.rank(new SomeObject(g, d)); // get element index
 Double score = set.getScore(new SomeObject(g, d)); // get element score
 ```
-####LexSortedSet
+####6.5. LexSortedSet
 Set collection for String objects only with lexicographical ordering.
 ```java
 RLexSortedSet set = redisson.getLexSortedSet("simple");
@@ -1273,21 +1275,21 @@ set.lexRangeTail("d", false);
 set.lexCountHead("e");
 set.lexRange("d", true, "z", false);
 ```
-####List
+####6.6. List
 ```java
 RList<SomeObject> list = redisson.getList("anyList");
 list.add(new SomeObject());
 list.get(0);
 list.remove(new SomeObject());
 ```
-####Queue
+####6.7. Queue
 ```java
 RQueue<SomeObject> queue = redisson.getQueue("anyQueue");
 queue.add(new SomeObject());
 SomeObject obj = queue.peek();
 SomeObject someObj = queue.poll();
 ```
-####Deque
+####6.8. Deque
 ```java
 RDeque<SomeObject> queue = redisson.getDeque("anyDeque");
 queue.addFirst(new SomeObject());
@@ -1295,14 +1297,14 @@ queue.addLast(new SomeObject());
 SomeObject obj = queue.removeFirst();
 SomeObject someObj = queue.removeLast();
 ```
-####Blocking Queue
+####6.9. Blocking Queue
 ```java
 RBlockingQueue<SomeObject> queue = redisson.getBlockingQueue("anyQueue");
 queue.offer(new SomeObject(), 12, TimeUnit.SECONDS);
 SomeObject obj = queue.peek();
 SomeObject someObj = queue.poll();
 ```
-####Blocking Deque
+####6.10. Blocking Deque
 ```java
 RBlockingDeque<Integer> deque = redisson.getBlockingDeque("anyDeque");
 deque.putFirst(1);
@@ -1310,8 +1312,8 @@ deque.putLast(2);
 Integer firstValue = queue.takeFirst();
 Integer lastValue = queue.takeLast();
 ```
-##Additional features
-####Operations with Keys
+##7. Additional features
+####7.1. Operations with Keys
 Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
 ``` java
 RKeys keys = redisson.getKeys();
@@ -1322,9 +1324,9 @@ keys.delete("obj1", "obj2", "obj3");
 keys.deleteByPattern("test?");
 keys.randomKey();
 ```
-####Operations with nodes
+####7.2. Operations with nodes
 __TODO__
-####Execution batches of commands
+####7.3. Execution batches of commands
 ```java
 RBatch batch = redisson.createBatch();
 batch.getMap("test").fastPutAsync("1", "2");
@@ -1335,7 +1337,7 @@ batch.getAtomicLongAsync("counter").incrementAndGetAsync();
 
 List<?> res = batch.execute();
 ```
-####Scripting
+####7.4. Scripting
 ```java
 redisson.getBucket("foo").set("bar");
 String r = redisson.getScript().eval(Mode.READ_ONLY, 
@@ -1352,9 +1354,9 @@ Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY,
    "282297a0228f48cd3fc6a55de6316f31422f5d17", 
    RScript.ReturnType.VALUE, Collections.emptyList());
 ```
-####Spring cache integration
+####7.5. Spring cache integration
 __TODO__
-####Low level Redis client
+####7.6. Low level Redis client
 Redisson uses high-perfomance async and lock-free Redis client. You may use it if you want to do something not yet implemented by Redisson. It support both async and sync modes. Here is [all commands](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/client/protocol/RedisCommands.java) for client. But you may create any other command with `RedisCommand` object.
 ``` java
 RedisClient client = new RedisClient("localhost", 6379);
