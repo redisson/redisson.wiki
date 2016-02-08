@@ -49,11 +49,11 @@
   * [Blocking Queue](#blocking-queue)
   * [Blocking Deque](#blocking-deque)
 * [Additional features](#additional-features)
-  * [Spring cache integration](#spring-cache-integration)
-  * [Execution batches of commands](#execution-batches-of-commands)
-  * [Scripting](#scripting)
   * [Operations with Keys](#operations-with-keys)
   * [Operations with nodes](#operations-with-nodes)
+  * [Execution batches of commands](#execution-batches-of-commands)
+  * [Scripting](#scripting)
+  * [Spring cache integration](#spring-cache-integration)
   * [Low level Redis client](#low-level-redis-client)
 
 ##Overview
@@ -1262,6 +1262,19 @@ Integer firstValue = queue.takeFirst();
 Integer lastValue = queue.takeLast();
 ```
 ##Additional features
+####Operations with Keys
+Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
+``` java
+RKeys keys = redisson.getKeys();
+
+Iterable<String> allKeys = keys.getKeys();
+Iterable<String> foundedKeys = keys.getKeysByPattern('key*');
+keys.delete("obj1", "obj2", "obj3");
+keys.deleteByPattern("test?");
+keys.randomKey();
+```
+####Operations with nodes
+__TODO__
 ####Execution batches of commands
 ```java
 RBatch batch = redisson.createBatch();
@@ -1290,18 +1303,8 @@ Future<Object> r1 = redisson.getScript().evalShaAsync(Mode.READ_ONLY,
    "282297a0228f48cd3fc6a55de6316f31422f5d17", 
    RScript.ReturnType.VALUE, Collections.emptyList());
 ```
-####Operations with Keys
-Each Redisson object bound to Redis key. All operations with keys are extracted to RKeys interface.
-``` java
-RKeys keys = redisson.getKeys();
-
-Iterable<String> allKeys = keys.getKeys();
-Iterable<String> foundedKeys = keys.getKeysByPattern('key*');
-keys.delete("obj1", "obj2", "obj3");
-keys.deleteByPattern("test?");
-keys.randomKey();
-```
-####Operations with nodes
+####Spring cache integration
+__TODO__
 ####Low level Redis client
 Redisson uses high-perfomance async and lock-free Redis client. You may use it if you want to do something not yet implemented by Redisson. It support both async and sync modes. Here is [all commands](https://github.com/mrniko/redisson/blob/master/src/main/java/org/redisson/client/protocol/RedisCommands.java) for client. But you may create any other command with `RedisCommand` object.
 ``` java
