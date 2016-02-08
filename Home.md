@@ -136,6 +136,16 @@ Activates an unix socket if servers binded to loopback interface. Also used for 
 <b>netty-transport-native-epoll</b> library should be included in classpath.
 
 ####Cluster mode
+Programmatic config example:  
+```java
+Config config = new Config();
+config.useClusterServers()
+    .setScanInterval(2000) // cluster state scan interval in milliseconds
+    .addNodeAddress("127.0.0.1:7000", "127.0.0.1:7001")
+    .addNodeAddress("127.0.0.1:7002");
+
+Redisson redisson = Redisson.create(config);
+```
 ####Cluster settings
 Documentation covers Redis server cluster configuration is [here](http://redis.io/topics/cluster-tutorial). Minimal cluster configuration requires to contain at least three master nodes. Cluster connection mode activated by follow line:  
 `ClusterServersConfig clusterConfig = config.useClusterServers();`  
@@ -305,6 +315,16 @@ eventLoopGroup: null
 ```
 
 ####Elasticache mode
+Programmatic config example:
+```java
+Config config = new Config();
+config.useElasticacheServers()
+    .setScanInterval(2000) // master node change scan interval
+    .addNodeAddress("127.0.0.1:7000", "127.0.0.1:7001")
+    .addNodeAddress("127.0.0.1:7002");
+
+Redisson redisson = Redisson.create(config);
+```
 ####Elasticache settings
 Documentation covers AWS Elasticache Redis server configuration is [here](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/GettingStarted.html). Elasticache connection mode activated by follow line:  `ElasticacheServersConfig clusterConfig = config.useElasticacheServers();`  
 
@@ -470,6 +490,15 @@ eventLoopGroup: null
 ```
 
 ####Single instance mode
+Programmatic config example:  
+```java
+// connects to 127.0.0.1:6379 by default
+Redisson redisson = Redisson.create();
+
+Config config = new Config();
+config.useSingleServer().setAddress("myredisserver:6379");
+Redisson redisson = Redisson.create(config);
+```
 ####Single instance settings
 Documentation covers Redis single server configuration is [here](http://redis.io/topics/config). Single server connection mode activated by follow line:  
 `SingleServerConfig clusterConfig = config.useSingleServer();`  
@@ -620,6 +649,16 @@ useLinuxNativeEpoll: false
 eventLoopGroup: null
 ```
 ####Sentinel mode
+Programmatic config example:  
+```java
+Config config = new Config();
+config.useSentinelServers()
+    .setMasterName("mymaster")
+    .addSentinelAddress("127.0.0.1:26389", "127.0.0.1:26379")
+    .addSentinelAddress("127.0.0.1:26319");
+
+Redisson redisson = Redisson.create(config);
+```
 ####Sentinel settings
 
 Documentation covers Redis server sentinel configuration is [here](http://redis.io/topics/sentinel). Cluster connection mode activated by follow line:  
@@ -784,6 +823,16 @@ eventLoopGroup: null
 ```
 
 ####Master slave mode
+Programmatic config example:  
+```java
+Config config = new Config();
+config.useMasterSlaveServers()
+    .setMasterAddress("127.0.0.1:6379")
+    .addSlaveAddress("127.0.0.1:6389", "127.0.0.1:6332", "127.0.0.1:6419")
+    .addSlaveAddress("127.0.0.1:6399");
+
+Redisson redisson = Redisson.create(config);
+```
 ####Master slave settings
 
 Documentation covers Redis server master/slave configuration is [here](http://redis.io/topics/replication). Master slave connection mode activated by follow line:  
