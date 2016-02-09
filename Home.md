@@ -54,3 +54,5 @@
   * [7.3. Scripting](./7.-additional-features/#73-scripting)
   * [7.4. Spring cache integration](./7.-additional-features/#74-spring-cache-integration)
   * [7.5. Low level Redis client](./7.-additional-features/#75-low-level-redis-client)
+* 8. Redis commands to Redisson objects mapping
+* 9. Redisson object overview
