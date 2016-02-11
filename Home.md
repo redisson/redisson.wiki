@@ -35,6 +35,7 @@
   * [5.10. Topic](./5.-distributed-objects/#510-topic)
     * [5.10.1. Pattern](./5.-distributed-objects/#5101-topic-pattern)
   * [5.11. Bloom filter](./5.-distributed-objects/#511-bloom-filter)
+  * [5.12. HyperLogLog](./5.-distributed-objects/#512-hyperloglog)
 * [6. Distributed collections](./6.-distributed-collections)
   * [6.1. Map](./6.-distributed-collections/#61-map)
     * [6.1.1. Eviction](./6.-distributed-collections/#611-map-eviction)
