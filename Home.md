@@ -57,3 +57,4 @@
   * [7.5. Low level Redis client](./7.-additional-features/#75-low-level-redis-client)
 * 8. Redis commands to Redisson objects mapping
 * 9. Redisson object overview
+* 10. Healthcheck for Redisson 
