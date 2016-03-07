@@ -21,9 +21,7 @@ FLUSHALL|RKeys.flushall(), RKeys.flushallAsync(), RKeysReactive.flushall();
 FLUSHDB|RKeys.flushdb(), RKeys.flushdbAsync(), RKeysReactive.flushdb();
 GET|RBucket.get(), RBucket.getAsync(), RBucketReactive.get();
 GETBIT|RBitSet.get(), RBitSet.getAsync(), RBitSetReactive.get();
-GETSET|RBucket.getAndSet(), RBucket.getAndSetAsync(), RBucketReactive.getAndSet();<br/>
-RAtomicLong.getAndSet(), RAtomicLong.getAndSetAsync(), RAtomicLongReactive.getAndSet();<br/>
-RAtomicDouble.getAndSet(), RAtomicDouble.getAndSetAsync(), RAtomicDoubleReactive.getAndSet();
+GETSET|RBucket.getAndSet(), RBucket.getAndSetAsync(), RBucketReactive.getAndSet();<br/>RAtomicLong.getAndSet(), RAtomicLong.getAndSetAsync(), RAtomicLongReactive.getAndSet();<br/>RAtomicDouble.getAndSet(), RAtomicDouble.getAndSetAsync(), RAtomicDoubleReactive.getAndSet();
 HDEL|RMap.fastRemove(), RMap.fastRemoveAsync(), RMapReactive.fastRemove();
 HEXISTS|RMap.containsKey(), RMap.containsKeyAsync(), RMapReactive.containsKey();
 HGET|RMap.get(), RMap.getAsync(), RMapReactive.get();
