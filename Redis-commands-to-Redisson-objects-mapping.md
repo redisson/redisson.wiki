@@ -37,3 +37,4 @@ HSETNX|RMap.fastPutIfAbsent(), RMap.fastPutIfAbsentAsync, RMapReactive.fastPutIf
 HVALS|RMap.readAllValues(), RMap.readAllValuesAsync(), RMapReactive.readAllValues();
 INCR|RAtomicLong.incrementAndGet(), RAtomicLong.incrementAndGetAsync(), RAtomicLongReactive.incrementAndGet();
 INCRBY|RAtomicLong.addAndGet(), RAtomicLong.addAndGetAsync(), RAtomicLongReactive.addAndGet();
+KEYS|RKeys.findKeysByPattern(), RKeys.findKeysByPatternAsync, RKeysReactive.findKeysByPattern();<br/>RedissonClient.findBuckets();
