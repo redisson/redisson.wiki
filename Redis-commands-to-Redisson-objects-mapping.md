@@ -61,3 +61,5 @@ PSUBSCRIBE|RPatternTopic.addListener();
 PTTL|RExpirable.remainTimeToLive(), RExpirable.remainTimeToLiveAsync(), RExpirableReactive.remainTimeToLive();
 PUBLISH|RTopic.publish
 PUNSUBSCRIBE|RPatternTopic.removeListener();
+
+Work in progress...
