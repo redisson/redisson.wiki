@@ -38,3 +38,26 @@ HVALS|RMap.readAllValues(), RMap.readAllValuesAsync(), RMapReactive.readAllValue
 INCR|RAtomicLong.incrementAndGet(), RAtomicLong.incrementAndGetAsync(), RAtomicLongReactive.incrementAndGet();
 INCRBY|RAtomicLong.addAndGet(), RAtomicLong.addAndGetAsync(), RAtomicLongReactive.addAndGet();
 KEYS|RKeys.findKeysByPattern(), RKeys.findKeysByPatternAsync(), RKeysReactive.findKeysByPattern();<br/>RedissonClient.findBuckets();
+LINDEX|RList.get(), RList.getAsync(), RListReactive.get();
+LLEN|RList.size(), RList.sizeAsync(), RListReactive.Size();
+LPOP|RQueue.poll(), RQueue.pollAsync(), RQueueReactive.poll();
+LPUSH|RDeque.addFirst(), RDeque.addFirstAsync();<br/> RDequeReactive.addFirst(), RDeque.offerFirst(), RDeque.offerFirstAsync(), RDequeReactive.offerFirst();
+LRANGE|RList.readAll(), RList.readAllAsync(), RListReactive.readAll();
+LREM|RList.remove(), RList.removeAsync(), RListReactive.remove();<br/>RDeque.removeFirstOccurrence(), RDeque.removeFirstOccurrenceAsync(), RDequeReactive.removeFirstOccurrence();<br/>RDeque.removeLastOccurrence(), RDeque.removeLastOccurrenceAsync(), RDequeReactive.removeLastOccurrence();
+LSET|RList.fastSet(), RList.fastSetAsync(), RListReactive.fastSet();
+LTRIM|RList.trim(), RList.trimAsync(), RListReactive.trim();
+MGET|RedissonClient.loadBucketValues();
+MIGRATE|RObject.migrate(), RObject.migrateAsync();
+MOVE|RObject.move(), RObject.moveAsync();
+MSET|RedissonClient.saveBuckets();
+PERSIST|RExpirable.clearExpire(), RExpirable.clearExpireAsync(), RExpirableReactive.clearExpire();
+PEXPIRE|RExpirable.expire(), RExpirable.expireAsync(), RExpirableReactive.expire();
+PEXPIREAT|RExpirable.expireAt(), RExpirable.expireAtAsync(), RExpirableReactive.expireAt();
+PFADD|RHyperLogLog.add(), RHyperLogLog.addAsync(), RHyperLogLogReactive.add();<br/>RHyperLogLog.addAll(), RHyperLogLog.addAllAsync(), RHyperLogLogReactive.addAll();
+PFCOUNT|RHyperLogLog.count(), RHyperLogLog.countAsync(), RHyperLogLogReactive.count();<br/>RHyperLogLog.countWith(), RHyperLogLog.countWithAsync(), RHyperLogLogReactive.countWith();
+PFMERGE|RHyperLogLog.mergeWith(), RHyperLogLog.mergeWithAsync(), RHyperLogLogReactive.mergeWith();
+PING|Node.ping(); NodesGroup.pingAll();
+PSUBSCRIBE|RPatternTopic.addListener();
+PTTL|RExpirable.remainTimeToLive(), RExpirable.remainTimeToLiveAsync(), RExpirableReactive.remainTimeToLive();
+PUBLISH|RTopic.publish
+PUNSUBSCRIBE|RPatternTopic.removeListener();
