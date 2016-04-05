@@ -43,6 +43,7 @@
   * [6.2. Multimap](./6.-distributed-collections/#62-multimap)
     * [6.2.1. Set based Multimap](./6.-distributed-collections/#621-set-based-multimap)
     * [6.2.2. List based Multimap](./6.-distributed-collections/#622-list-based-multimap)
+    * [6.2.3. Eviction](./6.-distributed-collections/#623-multimap-eviction)
   * [6.3. Set](./6.-distributed-collections/#63-set)
     * [6.3.1. Eviction](./6.-distributed-collections/#631-set-eviction)
   * [6.4. SortedSet](./6.-distributed-collections/#64-sortedset)
