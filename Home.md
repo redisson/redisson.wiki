@@ -22,6 +22,7 @@
   * [3.1. Async way](./3.-operations-execution/#31-async-way)
   * [3.2. Reactive way](./3.-operations-execution/#32-reactive-way)
 * [4. Data serialization](./4.-data-serialization)
+* [5. Data partitioning](./5.-data-partitioning)
 * [5. Distributed objects](./5.-distributed-objects)
   * [5.1. Object](./5.-distributed-objects/#51-object)
   * [5.2. Geospatial holder](./5.-distributed-objects/#52-geospatial-holder)
