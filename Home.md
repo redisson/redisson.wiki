@@ -34,7 +34,7 @@
   * [6.7. Bloom filter](./6.-distributed-objects/#67-bloom-filter)
   * [6.8. HyperLogLog](./6.-distributed-objects/#68-hyperloglog)
   * [6.9. Remote service](./6.-distributed-objects/#69-remote-service)
-    * [6.9.1. Remote calls in fire-and-forget and ack-response mode]()
+    * [6.9.1. Fire-and-forget and ack-response modes]()
 * [7. Distributed collections](./7.-distributed-collections)
   * [7.1. Map](./7.-distributed-collections/#71-map)
     * [7.1.1. Eviction](./7.-distributed-collections/#711-map-eviction)
