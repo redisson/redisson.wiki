@@ -5,7 +5,7 @@
   * [2.3. Common settings](./2.-configuration/#23-common-settings)
   * [2.4. Cluster mode](./2.-configuration/#24-cluster-mode)
     * [2.4.1. Settings](./2.-configuration/#241-cluster-settings)
-    * [2.4.2. JSON and YAML config format](../2.-configuration/#242-cluster-json-and-yaml-config-format)
+    * [2.4.2. JSON and YAML config format](./2.-configuration/#242-cluster-json-and-yaml-config-format)
   * [2.5. Elasticache mode](./2.-configuration/#25-elasticache-mode)
     * [2.5.1. Settings](./2.-configuration/#251-elasticache-settings)
     * [2.5.2. JSON and YAML config format](./2.-configuration/#252-elasticache-json-and-yaml-config-format)
