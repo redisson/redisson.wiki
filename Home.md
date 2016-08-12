@@ -65,7 +65,7 @@
   * [9.1. Remote service](./9.-distributed-services/#91-remote-service)
     * [9.1.1. Message flow](./9.-distributed-services/#911-remote-service-message-flow)
     * [9.1.2. Fire-and-forget and ack-response modes](./9.-distributed-services/#912-remote-service-fire-and-forget-and-ack-response-modes)
-    * [6.1.3. Asynchronous calls](./9.-distributed-services/#913-remote-service-asynchronous-calls)
+    * [9.1.3. Asynchronous calls](./9.-distributed-services/#913-remote-service-asynchronous-calls)
 * [10. Additional features](./10.-additional-features)
   * [10.1. Operations with nodes](./10.-additional-features/#101-operations-with-nodes)
   * [10.2. Execution batches of commands](./10.-additional-features/#102-execution-batches-of-commands)
