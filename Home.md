@@ -79,7 +79,7 @@
   * [10.4. Spring cache integration](./10.-additional-features/#104-spring-cache-integration)
   * [10.5. Low level Redis client](./10.-additional-features/#105-low-level-redis-client)
 * [11. Redis commands mapping](./11.-Redis-commands-mapping)
-* 12. Standlone node
+* 12. Standalone node
 * 13. Tools
   * 13.1. Redis deployment tool
   * 13.2. Cluster management tool
