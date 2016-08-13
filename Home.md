@@ -71,7 +71,7 @@
   * [9.3. Executor service](./9.-distributed-services/#93-executor-service)
     * [9.3.1. Overview](./9.-distributed-services/#931-executor-service-overview)
     * [9.3.2. Tasks](./9.-distributed-services/#932-executor-service-tasks)
-    * [9.3.3. Asynchronous listener](./9.-distributed-services/#933-executor-service-asynchronous-listener)
+    * [9.3.3. Extended asynchronous mode](./9.-distributed-services/#933-executor-service-asynchronous-listener)
 * [10. Additional features](./10.-additional-features)
   * [10.1. Operations with nodes](./10.-additional-features/#101-operations-with-nodes)
   * [10.2. Execution batches of commands](./10.-additional-features/#102-execution-batches-of-commands)
