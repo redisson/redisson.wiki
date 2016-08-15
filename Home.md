@@ -79,6 +79,10 @@
   * [10.4. Low level Redis client](./10.-additional-features/#105-low-level-redis-client)
 * [11. Redis commands mapping](./11.-Redis-commands-mapping)
 * [12. Standalone node](./12.-Standalone-node)
+  * [12.1. Overview](./12.-Standalone-node/#121-standalone-node-overview)
+  * [12.2. Configuration](./12.-Standalone-node/#122-standalone-node-configuration)
+  * [12.3. Initialization listener](./12.-Standalone-node/#123-standalone-node-initialization-listener)
+  * [12.4. How to run](./12.-Standalone-node/#124-standalone-node-how-to-run)
 * [13. Tools](./13.-Tools)
   * 13.1. Redis deployment tool
   * 13.2. Cluster management tool
