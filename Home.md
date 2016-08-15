@@ -73,7 +73,7 @@
     * [9.3.2. Tasks](./9.-distributed-services/#932-executor-service-tasks)
     * [9.3.3. Extended asynchronous mode](./9.-distributed-services/#933-executor-service-extended-asynchronous-mode)
 * [10. Additional features](./10.-additional-features)
-  * [10.1. Operations with nodes](./10.-additional-features/#101-operations-with-nodes)
+  * [10.1. Operations with Redis nodes](./10.-additional-features/#101-operations-with-Redis-nodes)
   * [10.2. Execution batches of commands](./10.-additional-features/#102-execution-batches-of-commands)
   * [10.3. Scripting](./10.-additional-features/#103-scripting)
   * [10.4. Spring cache integration](./10.-additional-features/#104-spring-cache-integration)
