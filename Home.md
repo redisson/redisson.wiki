@@ -86,8 +86,8 @@
   * [12.3. Initialization listener](./12.-Standalone-node/#123-initialization-listener)
   * [12.4. How to run](./12.-Standalone-node/#124-how-to-run)
 * [13. Tools](./13.-Tools)
-  * 13.1. Redis deployment tool
-  * 13.2. Cluster management tool
+  * [13.1. Redis deployment tool](./13.-Tools#131-redis-deployment-tool)
+  * [13.2. Cluster management tool](./13.-Tools#132-cluster-management-tool)
 * [14. Integration](./14.-Integration)
   * [14.1. Spring cache](./14.-Integration/#141-spring-cache)
   * [14.2. Hibernate](./14.-Integration/#142-hibernate)
