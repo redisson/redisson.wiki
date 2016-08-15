@@ -83,3 +83,6 @@
 * 13. Tools
   * 13.1. Redis deployment tool
   * 13.2. Cluster management tool
+* 14. Integration
+  * 14.1. Spring cache
+  * 14.2. Hibernate
