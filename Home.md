@@ -24,7 +24,7 @@
 * [4. Data serialization](./4.-data-serialization)
 * [5. Data partitioning (sharding)](./5.-data-partitioning-(sharding))
 * [6. Distributed objects](./6.-distributed-objects)
-  * [6.1. Object](./6.-distributed-objects/#61-object)
+  * [6.1. Object holder](./6.-distributed-objects/#61-object-holder)
   * [6.2. Geospatial holder](./6.-distributed-objects/#62-geospatial-holder)
   * [6.3. BitSet](./6.-distributed-objects/#63-bitset)
   * [6.4. AtomicLong](./6.-distributed-objects/#64-atomiclong)
