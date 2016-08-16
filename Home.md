@@ -72,6 +72,7 @@
     * [9.3.1. Overview](./9.-distributed-services/#931-executor-service-overview)
     * [9.3.2. Tasks](./9.-distributed-services/#932-executor-service-tasks)
     * [9.3.3. Extended asynchronous mode](./9.-distributed-services/#933-executor-service-extended-asynchronous-mode)
+    * 9.3.4. Execution cancellation
 * [10. Additional features](./10.-additional-features)
   * [10.1. Operations with Redis nodes](./10.-additional-features/#101-operations-with-Redis-nodes)
   * [10.2. Execution batches of commands](./10.-additional-features/#102-execution-batches-of-commands)
@@ -84,7 +85,8 @@
     * [12.2.1. Settings](./12.-Standalone-node/#1221-configuration-settings)
     * [12.2.2. JSON and YAML config format](./12.-Standalone-node/#1222-configuration-json-and-yaml-config-format)
   * [12.3. Initialization listener](./12.-Standalone-node/#123-initialization-listener)
-  * [12.4. How to run](./12.-Standalone-node/#124-how-to-run)
+  * [12.4. How to run from command-line](./12.-Standalone-node/#124-how-to-run)
+  * 12.5. How to run from java
 * [13. Tools](./13.-Tools)
   * [13.1. Redis deployment tool](./13.-Tools#131-redis-deployment-tool)
   * [13.2. Cluster management tool](./13.-Tools#132-cluster-management-tool)
