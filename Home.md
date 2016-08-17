@@ -96,5 +96,5 @@
     * [13.2.4. Add slave Redis node](./13.-Tools#1324-cluster-management-tool-add-slave-redis-node)
     * [13.2.5. Add master Redis node](./13.-Tools#1325-cluster-management-tool-add-master-redis-node)
 * [14. Integration with frameworks](./14.-Integration-with-frameworks)
-  * [14.1. Spring cache](./14.-Integration/#141-spring-cache)
-  * [14.2. Hibernate](./14.-Integration/#142-hibernate)
+  * [14.1. Spring cache](./14.-Integration with frameworks/#141-spring-cache)
+  * [14.2. Hibernate](./14.-Integration with frameworks/#142-hibernate)
