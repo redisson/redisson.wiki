@@ -71,8 +71,8 @@
   * [9.3. Executor service](./9.-distributed-services/#93-executor-service)
     * [9.3.1. Overview](./9.-distributed-services/#931-executor-service-overview)
     * [9.3.2. Tasks](./9.-distributed-services/#932-executor-service-tasks)
-    * [9.3.3. Extended asynchronous mode](./9.-distributed-services/#933-executor-service-extended-asynchronous-mode)
-    * 9.3.4. Execution cancellation
+    * [9.3.3. Execution cancellation](./9.-distributed-services/#933-executor-service-execution-cancellation)
+    * [9.3.4. Extended asynchronous mode](./9.-distributed-services/#934-executor-service-extended-asynchronous-mode)
 * [10. Additional features](./10.-additional-features)
   * [10.1. Operations with Redis nodes](./10.-additional-features/#101-operations-with-Redis-nodes)
   * [10.2. Execution batches of commands](./10.-additional-features/#102-execution-batches-of-commands)
