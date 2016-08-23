@@ -81,6 +81,7 @@
     * [9.4.1. Overview](./9.-distributed-services/#941-scheduled-executor-service-overview)
     * [9.4.2. Tasks scheduling](./9.-distributed-services/#942-scheduled-executor-service-tasks-scheduling)
     * [9.4.3. Tasks scheduling with cron expressions](./9.-distributed-services/#943-scheduled-executor-service-tasks-scheduling-with-cron-expressions)
+    * [9.4.4. Tasks scheduling cancellation](./9.-distributed-services/#944-scheduled-executor-service-tasks-scheduling-cancellation)
 * [10. Additional features](./10.-additional-features)
   * [10.1. Operations with Redis nodes](./10.-additional-features/#101-operations-with-Redis-nodes)
   * [10.2. Execution batches of commands](./10.-additional-features/#102-execution-batches-of-commands)
