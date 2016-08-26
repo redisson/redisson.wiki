@@ -77,7 +77,7 @@
     * [9.3.2. Tasks](./9.-distributed-services/#932-distributed-executor-service-tasks)
     * [9.3.3. Extended asynchronous mode](./9.-distributed-services/#933-distributed-executor-service-extended-asynchronous-mode)
     * [9.3.4. Task execution cancellation](./9.-distributed-services/#934-distributed-executor-service-task-execution-cancellation)
-  * [9.4. Scheduled executor service](./9.-distributed-services/#94-distributed-scheduled-executor-service)
+  * [9.4. Scheduler service](./9.-distributed-services/#94-distributed-scheduled-executor-service)
     * [9.4.1. Overview](./9.-distributed-services/#941-distributed-scheduled-executor-service-overview)
     * [9.4.2. Scheduling a task](./9.-distributed-services/#942-distributed-scheduled-executor-service-scheduling-a-task)
     * [9.4.3. Scheduling a task with cron expression](./9.-distributed-services/#943-distributed-scheduled-executor-service-scheduling-a-task-with-cron-expression)
