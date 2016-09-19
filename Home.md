@@ -99,7 +99,7 @@
   * [12.3. Initialization listener](./12.-Standalone-node/#123-initialization-listener)
   * [12.4. How to run as embedded node](./12.-Standalone-node/#124-how-to-run-as-embedded-node)
   * [12.5. How to run from command-line](./12.-Standalone-node/#125-how-to-run-from-command-line)
-  * [12.6. How to run using Docker](./12.-Standalone-node/#125-how-to-run-using-docker)
+  * [12.6. How to run using Docker](./12.-Standalone-node/#126-how-to-run-using-docker)
 * [13. Tools](./13.-Tools)
   * [13.1. Redis deployment tool](./13.-Tools#131-redis-deployment-tool)
   * [13.2. Cluster management tool](./13.-Tools#132-cluster-management-tool)
