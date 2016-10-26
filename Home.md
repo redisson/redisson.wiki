@@ -1,2 +1,2 @@
-# [English](https://github.com/redisson/redisson/wiki/Menu)
-# [中文](https://github.com/redisson/redisson/wiki/首页)
+# [English](https://github.com/redisson/redisson/wiki/Table-of-Content)
+# [中文](https://github.com/redisson/redisson/wiki/目录)
