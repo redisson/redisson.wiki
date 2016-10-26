@@ -1,4 +1,4 @@
-# [中文](./-首页)
+# [中文](https://github.com/redisson/redisson/wiki/首页)
 * [1. Overview](./1.-Overview)
 * [2. Configuration](./2.-Configuration)
   * [2.1. Programmatically configuration](./2.-Configuration/#21-programmatically-configuration)
