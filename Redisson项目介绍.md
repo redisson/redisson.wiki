@@ -1,6 +1,6 @@
 ![](http://redisson.org/logo.png)
 
-<p align="center">
+<p style="text-align: center;">
     <b><h2>Redisson项目介绍</h2></b>
 </p>
 
