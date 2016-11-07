@@ -111,3 +111,4 @@
 * [14. Integration with frameworks](./14.-Integration-with-frameworks)
   * [14.1. Spring cache](./14.-Integration with frameworks/#141-spring-cache)
   * [14.2. Hibernate](./14.-Integration with frameworks/#142-hibernate)
+  * [14.3. JCache API implementation](./14.-Integration with frameworks/#143-jcache-api-implementation)
