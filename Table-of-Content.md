@@ -55,6 +55,8 @@
   * [7.10. Blocking Queue](./7.-distributed-collections/#710-blocking-queue)
   * [7.11. Bounded Blocking Queue](./7.-distributed-collections/#711-bounded-blocking-queue)
   * [7.12. Blocking Deque](./7.-distributed-collections/#712-blocking-deque)
+  * [7.13. Blocking Fair Queue](./7.-distributed-collections/#713-blocking-fair-queue)
+  * [7.14. Delayed Queue](./7.-distributed-collections/#714-delayed-queue)
 * [8. Distributed locks and synchronizers](./8.-distributed-locks-and-synchronizers)
   * [8.1. Lock](./8.-distributed-locks-and-synchronizers/#81-lock)
   * [8.2. Fair Lock](./8.-distributed-locks-and-synchronizers/#82-fair-lock)
