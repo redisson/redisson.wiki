@@ -115,4 +115,4 @@
   * [14.1. Spring cache](./14.-Integration with frameworks/#141-spring-cache)
   * [14.2. Hibernate](./14.-Integration with frameworks/#142-hibernate)
   * [14.3. JCache API (JSR-107) implementation](./14.-Integration with frameworks/#143-jcache-api-jsr-107-implementation)
-  * [14.4. Tomcat Session Manager](./14.-Integration with frameworks/#144-tomcat-session-manager)
+  * [14.4. Tomcat Session Manager](./14.-Integration with frameworks/#144-tomcat-redis-session-manager)
