@@ -18,7 +18,7 @@
 7. **[Distributed collections](./7.-distributed-collections)**<br/>
    [分布式集合](./7.-分布式集合)
 8. **[Distributed locks and synchronizers](./8.-distributed-locks-and-synchronizers)**<br/>
-   [分布式锁（Lock）和同步器（Synchronizer）](./8.-分布式锁和同步器)
+   [分布式锁和同步器](./8.-分布式锁和同步器)
 9. **[Distributed services](./9.-distributed-services)**<br/>
    [分布式服务](./9.-分布式服务)
 10. **[Additional features](./10.-additional-features)**<br/>
