@@ -1,7 +1,7 @@
 #[Wiki Home](./)
 **[项目介绍](./Redisson项目介绍)**
 
-**[Table of Content](./Table-of-Content) | [目录](./目录)**
+**[Table of Content](./Table-of-Content)** | [目录](./目录)
 
 1. **[Overview](./1.-Overview)**<br/>
    [概述](./1.-概述)
