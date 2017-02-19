@@ -57,6 +57,8 @@
   * [7.12. Blocking Deque](./7.-distributed-collections/#712-blocking-deque)
   * [7.13. Blocking Fair Queue](./7.-distributed-collections/#713-blocking-fair-queue)
   * [7.14. Delayed Queue](./7.-distributed-collections/#714-delayed-queue)
+  * [7.15. Priority Queue](./7.-distributed-collections/#715-priority-queue)
+  * [7.16. Priority Deque](./7.-distributed-collections/#716-priority-deque)
 * [8. Distributed locks and synchronizers](./8.-distributed-locks-and-synchronizers)
   * [8.1. Lock](./8.-distributed-locks-and-synchronizers/#81-lock)
   * [8.2. Fair Lock](./8.-distributed-locks-and-synchronizers/#82-fair-lock)
