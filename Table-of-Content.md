@@ -16,7 +16,7 @@
     * [2.6.2. JSON, YAML and Spring XML config format](./2.-Configuration#262-single-instance-json-yaml-and-spring-xml-config-format)
   * [2.7. Sentinel mode](./2.-Configuration/#27-sentinel-mode)
     * [2.7.1. Settings](./2.-Configuration/#271-sentinel-settings)
-    * [2.7.2. JSON and YAML config format](./2.-Configuration/#272-sentinel-json-and-yaml-config-format)
+    * [2.7.2. JSON, YAML and Spring XML config format](./2.-Configuration#272-sentinel-json-yaml-and-spring-xml-config-format)
   * [2.8. Master slave mode](./2.-Configuration/#28-master-slave-mode)
     * [2.8.1. Settings](./2.-Configuration/#281-master-slave-settings)
     * [2.8.2. JSON, YAML and Spring XML config format](./2.-Configuration#282-master-slave-jso-yaml-and-spring-xml-config-format)
