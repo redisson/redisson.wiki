@@ -7,7 +7,7 @@
   * [2.3. Common settings](./2.-Configuration/#23-common-settings)
   * [2.4. Cluster mode](./2.-Configuration/#24-cluster-mode)
     * [2.4.1. Settings](./2.-Configuration/#241-cluster-settings)
-    * [2.4.2. JSON and YAML config format](./2.-Configuration/#242-cluster-json-and-yaml-config-format)
+    * [2.4.2. JSON, YAML and Spring XML config format](./2.-Configuration#242-cluster-json-yaml-and-spring-xml-config-format)
   * [2.5. Replicated mode](./2.-Configuration/#25-replicated-mode)
     * [2.5.1. Settings](./2.-Configuration/#251-replicated-settings)
     * [2.5.2. JSON, YAML and Spring XML config format](./2.-Configuration#252-replicated-json-yaml-and-spring-xml-config-format)
