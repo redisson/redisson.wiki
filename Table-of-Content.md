@@ -2,6 +2,8 @@
 * [2. Configuration](./2.-Configuration)
   * [2.1. Programmatically configuration](./2.-Configuration/#21-programmatically-configuration)
   * [2.2. Declaratively configuration](./2.-Configuration/#22-declaratively-configuration)
+    * [2.2.1. JSON/YAML file based configuration](./2.-Configuration#221-jsonyaml-file-based-configuration)
+    * [2.2.1. Spring XML namespace configuration](./2.-2.-Configuration#222-spring-xml-namespace-configuration)
   * [2.3. Common settings](./2.-Configuration/#23-common-settings)
   * [2.4. Cluster mode](./2.-Configuration/#24-cluster-mode)
     * [2.4.1. Settings](./2.-Configuration/#241-cluster-settings)
