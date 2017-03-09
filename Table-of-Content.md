@@ -13,7 +13,7 @@
     * [2.5.2. JSON and YAML config format](./2.-configuration/#252-replicated-json-and-yaml-config-format)
   * [2.6. Single instance mode](./2.-Configuration/#26-single-instance-mode)
     * [2.6.1. Settings](./2.-Configuration/#261-single-instance-settings)
-    * [2.6.2. JSON and YAML config format](./2.-Configuration/#262-single-instance-json-and-yaml-config-format)
+    * [2.6.2. JSON, YAML and Spring XML config format](./2.-Configuration#262-single-instance-json-yaml-and-spring-xml-config-format)
   * [2.7. Sentinel mode](./2.-Configuration/#27-sentinel-mode)
     * [2.7.1. Settings](./2.-Configuration/#271-sentinel-settings)
     * [2.7.2. JSON and YAML config format](./2.-Configuration/#272-sentinel-json-and-yaml-config-format)
