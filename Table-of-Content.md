@@ -10,7 +10,7 @@
     * [2.4.2. JSON and YAML config format](./2.-Configuration/#242-cluster-json-and-yaml-config-format)
   * [2.5. Replicated mode](./2.-Configuration/#25-replicated-mode)
     * [2.5.1. Settings](./2.-Configuration/#251-replicated-settings)
-    * [2.5.2. JSON and YAML config format](./2.-configuration/#252-replicated-json-and-yaml-config-format)
+    * [2.5.2. JSON, YAML and Spring XML config format](./2.-Configuration#252-replicated-json-yaml-and-spring-xml-config-format)
   * [2.6. Single instance mode](./2.-Configuration/#26-single-instance-mode)
     * [2.6.1. Settings](./2.-Configuration/#261-single-instance-settings)
     * [2.6.2. JSON, YAML and Spring XML config format](./2.-Configuration#262-single-instance-json-yaml-and-spring-xml-config-format)
