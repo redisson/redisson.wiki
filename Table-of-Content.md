@@ -1,7 +1,7 @@
 * [1. Overview](./1.-Overview)
 * [2. Configuration](./2.-Configuration)
   * [2.1. Programmatically configuration](./2.-Configuration/#21-programmatically-configuration)
-  * [2.2. Declarative configuration](./2.-Configuration/#22-declaratively-configuration)
+  * [2.2. Declarative configuration](./2.-Configuration/#22-declarative-configuration)
     * [2.2.1. JSON/YAML file based configuration](./2.-Configuration#221-jsonyaml-file-based-configuration)
     * [2.2.1. Spring XML namespace configuration](./2.-Configuration#222-spring-xml-namespace-configuration)
   * [2.3. Common settings](./2.-Configuration/#23-common-settings)
