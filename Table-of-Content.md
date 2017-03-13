@@ -19,7 +19,7 @@
     * [2.7.2. JSON, YAML and Spring XML config format](./2.-Configuration#272-sentinel-json-yaml-and-spring-xml-config-format)
   * [2.8. Master slave mode](./2.-Configuration/#28-master-slave-mode)
     * [2.8.1. Settings](./2.-Configuration/#281-master-slave-settings)
-    * [2.8.2. JSON, YAML and Spring XML config format](./2.-Configuration#282-master-slave-jso-yaml-and-spring-xml-config-format)
+    * [2.8.2. JSON, YAML and Spring XML config format](./2.-Configuration#282-master-slave-json-yaml-and-spring-xml-config-format)
 * [3. Operations execution](./3.-operations-execution)
   * [3.1. Async way](./3.-operations-execution/#31-async-way)
   * [3.2. Reactive way](./3.-operations-execution/#32-reactive-way)
