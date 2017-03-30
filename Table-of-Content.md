@@ -89,8 +89,7 @@
     * [9.4.1. Overview](./9.-distributed-services/#941-distributed-scheduled-executor-service-overview)
     * [9.4.2. Scheduling a task](./9.-distributed-services/#942-distributed-scheduled-executor-service-scheduling-a-task)
     * [9.4.3. Scheduling a task with cron expression](./9.-distributed-services/#943-distributed-scheduled-executor-service-scheduling-a-task-with-cron-expression)
-    * [9.4.4. Tasks scheduling cancellation](./9.-distributed-services/#944-distributed-scheduled-executor-service-
-task-scheduling-cancellation)
+    * [9.4.4. Tasks scheduling cancellation](./9.-distributed-services/#944-distributed-scheduled-executor-service-task-scheduling-cancellation)
   * [9.5. MapReduce service](./9.-distributed-services/#95-map-reduce-service)
     * [9.5.1. Overview](./9.-distributed-services/#951-map-reduce-service-overview)
     * [9.5.2. Map support](./9.-distributed-services/#952-map-reduce-service-map-support)
