@@ -125,3 +125,4 @@
   * [14.4. JCache API (JSR-107) implementation](./14.-Integration-with-frameworks/#144-jcache-api-jsr-107-implementation)
   * [14.5. Tomcat Session Manager](./14.-Integration-with-frameworks/#145-tomcat-redis-session-manager)
   * [14.6. Spring Session](./14.-Integration-with-frameworks/#146-spring-session)
+  * [14.7. Dropwizard Metrics](./14.-Integration-with-frameworks/#147-dropwizard-metrics)
