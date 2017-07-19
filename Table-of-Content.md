@@ -42,6 +42,7 @@
     * [7.1.2. Local cache](./7.-distributed-collections/#712-map-local-cache)
     * [7.1.3. Data partitioning](./7.-distributed-collections/#713-map-data-partitioning)
     * [7.1.4. Persistence](./7.-Distributed-collections/#714-map-persistence)
+    * [7.1.5. Listeners](./7.-Distributed-collections/#715-map-listeners)
   * [7.2. Multimap](./7.-distributed-collections/#72-multimap)
     * [7.2.1. Set based Multimap](./7.-distributed-collections/#721-set-based-multimap)
     * [7.2.2. List based Multimap](./7.-distributed-collections/#722-list-based-multimap)
