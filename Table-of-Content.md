@@ -128,6 +128,7 @@
     * [14.2.1. Local cache](./14.-Integration-with-frameworks/#1421-spring-cache-local-cache)
     * [14.2.2. JSON and YAML config format](./14.-Integration-with-frameworks/#1422-spring-cache-json-and-yaml-config-format)
   * [14.3. Hibernate Cache](./14.-Integration-with-frameworks/#143-hibernate-cache)
+    * [14.3.1. Local cache](./14.-Integration-with-frameworks/#1421-hibernate-cache-local-cache)
   * [14.4. JCache API (JSR-107) implementation](./14.-Integration-with-frameworks/#144-jcache-api-jsr-107-implementation)
   * [14.5. Tomcat Session Manager](./14.-Integration-with-frameworks/#145-tomcat-redis-session-manager)
   * [14.6. Spring Session](./14.-Integration-with-frameworks/#146-spring-session)
