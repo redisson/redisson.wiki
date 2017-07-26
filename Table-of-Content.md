@@ -40,7 +40,7 @@
   * [7.1. Map](./7.-distributed-collections/#71-map)
     * [7.1.1. Eviction](./7.-distributed-collections/#711-map-eviction)
     * [7.1.2. Local cache](./7.-distributed-collections/#712-map-local-cache)
-    * [7.1.3. Local cache with eviction](./7.-distributed-collections/#713-map-local-cache-with-eviction)
+    * [7.1.3. Local cache for expiring entries](./7.-distributed-collections/#713-map-local-cache-for-expiring-entries)
     * [7.1.4. Data partitioning](./7.-distributed-collections/#714-map-data-partitioning)
     * [7.1.5. Persistence](./7.-Distributed-collections/#715-map-persistence)
     * [7.1.6. Listeners](./7.-Distributed-collections/#716-map-listeners)
