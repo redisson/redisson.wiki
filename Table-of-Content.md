@@ -44,6 +44,7 @@
     * [7.1.4. Data partitioning](./7.-distributed-collections/#714-map-data-partitioning)
     * [7.1.5. Persistence](./7.-Distributed-collections/#715-map-persistence)
     * [7.1.6. Listeners](./7.-Distributed-collections/#716-map-listeners)
+    * [7.1.7. Bounded LRU](./7.-Distributed-collections/#717-map-bounded-lru)
   * [7.2. Multimap](./7.-distributed-collections/#72-multimap)
     * [7.2.1. Set based Multimap](./7.-distributed-collections/#721-set-based-multimap)
     * [7.2.2. List based Multimap](./7.-distributed-collections/#722-list-based-multimap)
