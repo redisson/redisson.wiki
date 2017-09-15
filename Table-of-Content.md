@@ -133,4 +133,4 @@
   * [14.5. Tomcat Session Manager](./14.-Integration-with-frameworks/#145-tomcat-redis-session-manager)
   * [14.6. Spring Session](./14.-Integration-with-frameworks/#146-spring-session)
   * [14.7. JMX and Dropwizard Metrics](./14.-Integration-with-frameworks/#147-jmx-and-dropwizard-metrics)
-* [15. Tools](./15.-Dependency-list)
+* [15. Dependency list](./15.-Dependency-list)
