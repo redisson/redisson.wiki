@@ -30,6 +30,7 @@
   * [6.2. Binary stream holder](./6.-distributed-objects/#62-binary-stream-holder)
   * [6.3. Geospatial holder](./6.-distributed-objects/#63-geospatial-holder)
   * [6.4. BitSet](./6.-distributed-objects/#64-bitset)
+    * [6.4.1. Data partitioning](./6.-Distributed-objects/#641-bitset-data-partitioning)
   * [6.5. AtomicLong](./6.-distributed-objects/#65-atomiclong)
   * [6.6. AtomicDouble](./6.-distributed-objects/#66-atomicdouble)
   * [6.7. Topic](./6.-distributed-objects/#67-topic)
