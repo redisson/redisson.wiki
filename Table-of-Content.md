@@ -36,6 +36,7 @@
   * [6.7. Topic](./6.-distributed-objects/#67-topic)
     * [6.7.1. Pattern](./6.-distributed-objects/#671-topic-pattern)
   * [6.8. Bloom filter](./6.-distributed-objects/#68-bloom-filter)
+    * [6.8.1. Data partitioning](./6.-Distributed-objects/#681-bloom-filter-data-partitioning)
   * [6.9. HyperLogLog](./6.-distributed-objects/#69-hyperloglog)
 * [7. Distributed collections](./7.-distributed-collections)
   * [7.1. Map](./7.-distributed-collections/#71-map)
