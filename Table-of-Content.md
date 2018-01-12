@@ -40,7 +40,7 @@
   * [6.9. HyperLogLog](./6.-distributed-objects/#69-hyperloglog)
   * [6.10. LongAdder](./6.-distributed-objects/#610-longadder)
   * [6.11. DoubleAdder](./6.-distributed-objects/#611-doubleadder)
-  * [6.12. RateLimiter](./6.-distributed-objects/#611-ratelimiter)
+  * [6.12. RateLimiter](./6.-distributed-objects/#612-ratelimiter)
 * [7. Distributed collections](./7.-distributed-collections)
   * [7.1. Map](./7.-distributed-collections/#71-map)
     * [7.1.1. Eviction](./7.-distributed-collections/#711-map-eviction)
