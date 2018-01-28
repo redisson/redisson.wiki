@@ -12,7 +12,7 @@
 4. **[Data serialization](./4.-data-serialization)**<br/>
    [数据序列化](./4.-数据序列化)
 5. **[Data partitioning (sharding)](./5.-data-partitioning-(sharding))**<br/>
-   [单个集合数据分片](./5.-单个集合数据分片)
+   [单个集合数据分片（Sharding）](./5.-单个集合数据分片（Sharding）)
 6. **[Distributed objects](./6.-distributed-objects)**<br/>
    [分布式对象](./6.-分布式对象)
 7. **[Distributed collections](./7.-distributed-collections)**<br/>
