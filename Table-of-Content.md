@@ -133,7 +133,7 @@
 * [14. Integration with frameworks](./14.-Integration-with-frameworks)
   * [14.1. Spring Framework](./14.-Integration-with-frameworks/#141-spring-framework)
   * [14.2. Spring Cache](./14.-Integration-with-frameworks/#142-spring-cache)
-    * [14.2.1. Local cache](./14.-Integration-with-frameworks/#1421-spring-cache-local-cache-and-data-partitioning)
+    * [14.2.1. Local cache and data partitioning](./14.-Integration-with-frameworks/#1421-spring-cache-local-cache-and-data-partitioning)
     * [14.2.2. JSON and YAML config format](./14.-Integration-with-frameworks/#1422-spring-cache-json-and-yaml-config-format)
   * [14.3. Hibernate Cache](./14.-Integration-with-frameworks/#143-hibernate-cache)
     * [14.3.1. Local cache](./14.-Integration-with-frameworks/#1431-hibernate-cache-local-cache)
