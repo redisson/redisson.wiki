@@ -22,7 +22,7 @@
     * [2.8.2. JSON, YAML and Spring XML config format](./2.-Configuration#282-master-slave-json-yaml-and-spring-xml-config-format)
   * [2.9. Proxy mode](./2.-Configuration/#29-proxy-mode)
     * [2.9.1. Settings](./2.-Configuration/#291-proxy-mode-settings)
-    * [2.9.2. JSON, YAML and Spring XML config format](./2.-Configuration#292-proxy-mode-json-and-yaml-config-format)
+    * [2.9.2. JSON and YAML config format](./2.-Configuration#292-proxy-mode-json-and-yaml-config-format)
 * [3. Operations execution](./3.-operations-execution)
   * [3.1. Async way](./3.-operations-execution/#31-async-way)
   * [3.2. Reactive way](./3.-operations-execution/#32-reactive-way)
