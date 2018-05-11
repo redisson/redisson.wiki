@@ -140,5 +140,6 @@
   * [14.4. JCache API (JSR-107) implementation](./14.-Integration-with-frameworks/#144-jcache-api-jsr-107-implementation)
   * [14.5. Tomcat Session Manager](./14.-Integration-with-frameworks/#145-tomcat-redis-session-manager)
   * [14.6. Spring Session](./14.-Integration-with-frameworks/#146-spring-session)
-  * [14.7. JMX and Dropwizard Metrics](./14.-Integration-with-frameworks/#147-jmx-and-dropwizard-metrics)
+  * [14.7. Spring Transaction Manager](./14.-Integration-with-frameworks/#147-spring-transaction-manager)
+  * [14.8. JMX and Dropwizard Metrics](./14.-Integration-with-frameworks/#148-jmx-and-dropwizard-metrics)
 * [15. Dependency list](./15.-Dependency-list)
