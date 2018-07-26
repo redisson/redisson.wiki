@@ -2,8 +2,7 @@ when I run junit test in springboot application , There are errors throw out whe
 
 let me show some ERROR information as blow:
 
-`
-//Error log after run testcase
+`//Error log after run testcase
 2018-07-27 05:04:08.576 ERROR 106556 — [isson-netty-1-5] o.redisson.client.handler.CommandsQueue : Exception occured. Channel: [id: 0x0d395d5a, L:/127.0.0.1:56499 - R:127.0.0.1/127.0.0.1:6379]
 java.io.IOException: The remote host forced an existing connection to be closed.
 at sun.nio.ch.SocketDispatcher.read0(Native Method) ~[na:1.8.0_91]
@@ -111,9 +110,7 @@ public class ApplicationTests {
   public static void main(String[] args) {
     SpringApplication.run(ApplicationTests.class, args);
   }
-}
-
-`
+}`
 
 please kindly have a check and advice, if have any question about the scenario, let me know;
 
