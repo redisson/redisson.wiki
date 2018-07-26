@@ -104,6 +104,24 @@ private void lockTest(int size) throws InterruptedException {
     log.info("after sleep 2 seconds count is " + count);
   }
 
+ private Integer addCountInMultipleThreadWithLock(String threadname) {
+    if (shareLockNameFlag) {
+      redisLock.lock();
+      // the count will be progressive increase with lock
+      log.info("current count is " + count);
+      this.count++;
+      redisLock.unlock();
+    } else {
+      // create the lock by thread name; different thread name will use different lock here
+      redisLock.getLock(threadname).lock();
+      // the count will be progressive increase with lock
+      log.info("current count is " + count);
+      this.count++;
+      redisLock.getLock(threadname).unlock();
+    }
+    return count;
+  }
+
 //the springboot entrance ApplicationTests 
 
 @SpringBootApplication
