@@ -1,5 +1,9 @@
 when I run junit test in springboot application , There are errors throw out when I do junit testcase on redissionclient, it seems the junit have shut down the process forciblly after testcase finished, but without shut down redissoncient gracefully, how to avoid the error in the scenario?
+
 let me show some ERROR information as blow:
+
+**Error log after run testcase**
+
 `
 2018-07-27 05:04:08.576 ERROR 106556 — [isson-netty-1-5] o.redisson.client.handler.CommandsQueue : Exception occured. Channel: [id: 0x0d395d5a, L:/127.0.0.1:56499 - R:127.0.0.1/127.0.0.1:6379]
 java.io.IOException: The remote host forced an existing connection to be closed.
@@ -21,7 +25,8 @@ at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.
 at java.lang.Thread.run(Thread.java:745) [na:1.8.0_91]
 2018-07-27 05:04:08.576 ERROR 106556 — [isson-netty-1-6] o.redisson.client.handler.CommandsQueue : Exception occured. Channel: [id: 0xb9efe810, L:/127.0.0.1:56487 - R:127.0.0.1/127.0.0.1:6379]
 `
-Here are my redisson config:
+**Here are my redisson config:**
+
 `
 @Configuration
 @ConfigurationProperties(prefix = "spring.redis")
@@ -39,19 +44,15 @@ public class RedissonConfig {
   public RedissonClient redisson() {
     Config config = new Config();
     config.useSingleServer().setAddress(
-        new StringBuilder().append(REDIS_PLAIN).append(host).append(":").append(port).toString());
-    // can use "rediss://" to enable the SSL connect here
-    // String nodeRedisAddress =
-    // new StringBuilder().append(REDIS_PLAIN).append(host).append(":").append(port).toString();
-    // config.useClusterServers().addNodeAddress(nodeRedisAddress);
+        new StringBuilder().append(REDIS_PLAIN).append(host).append(":").append(port).toString()); 
     RedissonClient redisson = Redisson.create();
     return redisson;
-
   }
-
 }
 `
-the junit test case on redislock
+
+**the junit test case on redislock**
+
 `
 @Slf4j
 @RunWith(SpringRunner.class)
@@ -104,8 +105,10 @@ private void lockTest(int size) throws InterruptedException {
     log.info("after sleep 2 seconds count is " + count);
   }
 `
-the springboot entrance ApplicationTests 
+**the springboot entrance ApplicationTests **
+
 `
+
 package com.y3technologies;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -117,6 +120,7 @@ public class ApplicationTests {
     SpringApplication.run(ApplicationTests.class, args);
   }
 }
+
 `
 
 please kindly have a check and advice, if have any question about the scenario, let me know;
