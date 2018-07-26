@@ -2,9 +2,8 @@ when I run junit test in springboot application , There are errors throw out whe
 
 let me show some ERROR information as blow:
 
-**Error log after run testcase**
-
 `
+//Error log after run testcase
 2018-07-27 05:04:08.576 ERROR 106556 — [isson-netty-1-5] o.redisson.client.handler.CommandsQueue : Exception occured. Channel: [id: 0x0d395d5a, L:/127.0.0.1:56499 - R:127.0.0.1/127.0.0.1:6379]
 java.io.IOException: The remote host forced an existing connection to be closed.
 at sun.nio.ch.SocketDispatcher.read0(Native Method) ~[na:1.8.0_91]
@@ -24,10 +23,9 @@ at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExe
 at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) [netty-common-4.1.23.Final.jar:4.1.23.Final]
 at java.lang.Thread.run(Thread.java:745) [na:1.8.0_91]
 2018-07-27 05:04:08.576 ERROR 106556 — [isson-netty-1-6] o.redisson.client.handler.CommandsQueue : Exception occured. Channel: [id: 0xb9efe810, L:/127.0.0.1:56487 - R:127.0.0.1/127.0.0.1:6379]
-`
-**Here are my redisson config:**
 
-`
+//redissonconfig
+
 @Configuration
 @ConfigurationProperties(prefix = "spring.redis")
 public class RedissonConfig {
@@ -49,11 +47,11 @@ public class RedissonConfig {
     return redisson;
   }
 }
-`
 
-**the junit test case on redislock**
 
-`
+// the junit test case on redislock
+
+
 @Slf4j
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = ApplicationTests.class)
@@ -104,14 +102,8 @@ private void lockTest(int size) throws InterruptedException {
     Thread.sleep(2000);
     log.info("after sleep 2 seconds count is " + count);
   }
-`
-**the springboot entrance ApplicationTests **
 
-`
-
-package com.y3technologies;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+//the springboot entrance ApplicationTests 
 
 @SpringBootApplication
 public class ApplicationTests {
