@@ -143,5 +143,6 @@
   * [14.6. Spring Session](./14.-Integration-with-frameworks/#146-spring-session)
   * [14.7. Spring Transaction Manager](./14.-Integration-with-frameworks/#147-spring-transaction-manager)
   * [14.8. Spring Data Redis](./14.-Integration-with-frameworks/#148-spring-data-redis)
-  * [14.9. JMX and Dropwizard Metrics](./14.-Integration-with-frameworks/#149-jmx-and-dropwizard-metrics)
+  * [14.9. Spring Boot Starter](./14.-Integration-with-frameworks/#149-spring-boot-starter)
+  * [14.10. JMX and Dropwizard Metrics](./14.-Integration-with-frameworks/#1410-jmx-and-dropwizard-metrics)
 * [15. Dependency list](./15.-Dependency-list)
