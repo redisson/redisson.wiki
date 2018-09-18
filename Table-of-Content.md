@@ -72,6 +72,7 @@
   * [7.17. Priority Deque](./7.-distributed-collections/#717-priority-deque)
   * [7.18. Priority Blocking Queue](./7.-distributed-collections/#718-priority-blocking-queue)
   * [7.19. Priority Blocking Deque](./7.-distributed-collections/#719-priority-blocking-deque)
+  * [7.20. Stream](./7.-distributed-collections/#720-stream)
 * [8. Distributed locks and synchronizers](./8.-distributed-locks-and-synchronizers)
   * [8.1. Lock](./8.-distributed-locks-and-synchronizers/#81-lock)
   * [8.2. Fair Lock](./8.-distributed-locks-and-synchronizers/#82-fair-lock)
