@@ -140,6 +140,8 @@
   * [14.3. Hibernate Cache](./14.-Integration-with-frameworks/#143-hibernate-cache)
     * [14.3.1. Local cache and data partitioning](./14.-Integration-with-frameworks/#1431-hibernate-cache-local-cache-and-data-partitioning)
   * [14.4. JCache API (JSR-107) implementation](./14.-Integration-with-frameworks/#144-jcache-api-jsr-107-implementation)
+    * [14.4.1. Asynchronous, Reactive and RxJava2 interfaces](./14.-Integration-with-frameworks#1441-jcache-api-asynchronous-reactive-and-rxjava2-interfaces)
+    * [14.4.1. Local cache](./14.-Integration-with-frameworks#1442-jcache-api-local-cache)
   * [14.5. Tomcat Session Manager](./14.-Integration-with-frameworks/#145-tomcat-redis-session-manager)
   * [14.6. Spring Session](./14.-Integration-with-frameworks/#146-spring-session)
   * [14.7. Spring Transaction Manager](./14.-Integration-with-frameworks/#147-spring-transaction-manager)
