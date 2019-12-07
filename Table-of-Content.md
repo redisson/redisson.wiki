@@ -123,7 +123,7 @@
   * [12.1. Overview](./12.-Standalone-node/#121-overview)
   * [12.2. Configuration](./12.-Standalone-node/#122-configuration)
     * [12.2.1. Settings](./12.-Standalone-node/#1221-configuration-settings)
-    * [12.2.2. JSON and YAML config format](./12.-Standalone-node/#1222-configuration-json-and-yaml-config-format)
+    * [12.2.2. YAML config format](./12.-Standalone-node/#1222-configuration-yaml-config-format)
   * [12.3. Initialization listener](./12.-Standalone-node/#123-initialization-listener)
   * [12.4. How to run as embedded node](./12.-Standalone-node/#124-how-to-run-as-embedded-node)
   * [12.5. How to run from command-line](./12.-Standalone-node/#125-how-to-run-from-command-line)
