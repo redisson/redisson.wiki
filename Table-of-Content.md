@@ -28,6 +28,7 @@
   * [3.2. Reactive way](./3.-operations-execution/#32-reactive-way)
 * [4. Data serialization](./4.-data-serialization)
 * [5. Data partitioning (sharding)](./5.-data-partitioning-(sharding))
+* [5.1. Common operations over objects](./5.1.-common-operations-over-objects)
 * [6. Distributed objects](./6.-distributed-objects)
   * [6.1. Object holder](./6.-distributed-objects/#61-object-holder)
   * [6.2. Binary stream holder](./6.-distributed-objects/#62-binary-stream-holder)
