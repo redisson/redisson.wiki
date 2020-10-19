@@ -44,6 +44,7 @@
   * [6.10. LongAdder](./6.-distributed-objects/#610-longadder)
   * [6.11. DoubleAdder](./6.-distributed-objects/#611-doubleadder)
   * [6.12. RateLimiter](./6.-distributed-objects/#612-ratelimiter)
+  * [6.13. Reliable Topic](./6.-distributed-objects/#613-reliable-topic-pattern)
 * [7. Distributed collections](./7.-distributed-collections)
   * [7.1. Map](./7.-distributed-collections/#71-map)
     * [7.1.1. Eviction, local cache and data partitioning](./7.-distributed-collections/#711-map-eviction-local-cache-and-data-partitioning)
