@@ -51,7 +51,7 @@
     * [7.1.1. Eviction, local cache and data partitioning](./7.-distributed-collections/#711-map-eviction-local-cache-and-data-partitioning)
     * [7.1.2. Persistence](./7.-Distributed-collections/#712-map-persistence)
     * [7.1.3. Listeners](./7.-Distributed-collections/#713-map-listeners)
-    * [7.1.4. LRU bounded](./7.-Distributed-collections/#714-lru-bounded-map)
+    * [7.1.4. LRU/LFU bounded](./7.-Distributed-collections/#714-lru-lfu-bounded-map)
   * [7.2. Multimap](./7.-distributed-collections/#72-multimap)
     * [7.2.1. Set based Multimap](./7.-distributed-collections/#721-set-based-multimap)
     * [7.2.2. List based Multimap](./7.-distributed-collections/#722-list-based-multimap)
