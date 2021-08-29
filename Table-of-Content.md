@@ -1,6 +1,6 @@
 * [1. Overview](./1.-Overview)
 * [2. Configuration](./2.-Configuration)
-  * [2.1. Programmatically configuration](./2.-Configuration/#21-programmatically-configuration)
+  * [2.1. Programmatic configuration](./2.-Configuration/#21-programmatic-configuration)
   * [2.2. Declarative configuration](./2.-Configuration/#22-declarative-configuration)
     * [2.2.1. YAML file based configuration](./2.-Configuration#221-yaml-file-based-configuration)
   * [2.3. Common settings](./2.-Configuration/#23-common-settings)
