@@ -48,6 +48,7 @@
   * [6.13. Reliable Topic](./6.-distributed-objects/#613-reliable-topic)
   * [6.14. Id generator](./6.-distributed-objects/#614-id-generator)
   * [6.15. JSON object holder](./6.-distributed-objects/#615-json-object-holder)
+    * [6.15.1. Local cache](./6.-distributed-objects/#6151-json-object-holder-local-cache)
 * [7. Distributed collections](./7.-distributed-collections)
   * [7.1. Map](./7.-distributed-collections/#71-map)
     * [7.1.1. Eviction, local cache and data partitioning](./7.-distributed-collections/#711-map-eviction-local-cache-and-data-partitioning)
