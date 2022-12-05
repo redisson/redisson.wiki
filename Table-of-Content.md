@@ -91,6 +91,7 @@
   * [8.7. PermitExpirableSemaphore](./8.-distributed-locks-and-synchronizers/#87-permitexpirablesemaphore)
   * [8.8. CountDownLatch](./8.-distributed-locks-and-synchronizers/#88-countdownlatch)
   * [8.9. Spin Lock](./8.-distributed-locks-and-synchronizers/#89-spin-lock)
+  * [8.10. Fenced Lock](./8.-distributed-locks-and-synchronizers/#810-fenced-lock)
 * [9. Distributed services](./9.-distributed-services)
   * [9.1. Remote service](./9.-distributed-services/#91-remote-service)
     * [9.1.1. Message flow](./9.-distributed-services/#911-remote-service-message-flow)
