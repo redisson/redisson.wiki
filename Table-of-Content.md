@@ -128,6 +128,7 @@
   * [9.6. RediSearch service](./9.-distributed-services/#96-redisearch-service)
     * [9.6.1 Query execution](./9.-distributed-services/#961-redisearch-service-query-execution)
     * [9.6.2 Aggregation](./9.-distributed-services/#962-redisearch-service-aggregation)
+    * [9.6.3 Spellcheck](./9.-distributed-services/#963-redisearch-service-spellcheck)
 * [10. Additional features](./10.-additional-features)
   * [10.1. Operations with Redis nodes](./10.-additional-features/#101-operations-with-redis-nodes)
   * [10.2. References to Redisson objects](./10.-additional-features/#102-references-to-redisson-objects)
