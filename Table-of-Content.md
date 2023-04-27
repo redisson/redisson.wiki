@@ -179,5 +179,5 @@
 * [15. Dependency list](./15.-Dependency-list)
 * [16. Observability](./16.-Observability)
   * [16.1 Metrics](./16.-Observability/#161-metrics)
-  * [16.2 Tracing](./16.-Observability/#161-tracing)
+  * [16.2 Tracing](./16.-Observability/#162-tracing)
 
