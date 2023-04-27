@@ -177,3 +177,7 @@
   * [14.13. Helidon](./14.-Integration-with-frameworks/#1413-helidon)
   * [14.14. Statistics monitoring (JMX and other systems)](./14.-Integration-with-frameworks#1414-statistics-monitoring-jmx-and-other-systems)
 * [15. Dependency list](./15.-Dependency-list)
+* [16. Observability](./16.-Observability)
+  * [16.1 Metrics](./16.-Observability/#161-metrics)
+  * [16.2 Tracing](./16.-Observability/#161-tracing)
+
