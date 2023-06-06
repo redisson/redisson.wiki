@@ -66,6 +66,7 @@
     * [7.3.1. Eviction and data partitioning](./7.-distributed-collections/#731-set-eviction-and-data-partitioning)
   * [7.4. SortedSet](./7.-distributed-collections/#74-sortedset)
   * [7.5. ScoredSortedSet](./7.-distributed-collections/#75-scoredsortedset)
+    * [7.5.1 Data partitioning](./7.-distributed-collections/#751-scoredsortedset-data-partitioning)
   * [7.6. LexSortedSet](./7.-distributed-collections/#76-lexsortedset)
   * [7.7. List](./7.-distributed-collections/#77-list)
   * [7.8. Queue](./7.-distributed-collections/#78-queue)
