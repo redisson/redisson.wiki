@@ -139,6 +139,7 @@
   * [10.6. Scripting](./10.-additional-features/#106-scripting)
   * [10.7. Functions](./10.-additional-features/#107-functions)
   * [10.8. Low level Redis client](./10.-additional-features/#108-low-level-redis-client)
+  * [10.9. Listeners](./10.-additional-features/#109-listeners)
 * [11. Redis commands mapping](./11.-Redis-commands-mapping)
 * [12. Standalone node](./12.-Standalone-node)
   * [12.1. Overview](./12.-Standalone-node/#121-overview)
