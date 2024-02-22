@@ -64,7 +64,7 @@
     * [7.2.3. Eviction](./7.-distributed-collections/#723-multimap-eviction)
   * [7.3. Set](./7.-distributed-collections/#73-set)
     * [7.3.1. Eviction and data partitioning](./7.-distributed-collections/#731-set-eviction-and-data-partitioning)
-    * [7.3.2. Listeners](./7.-distributed-collections/#732-listeners)
+    * [7.3.2. Listeners](./7.-distributed-collections/#732-set-listeners)
   * [7.4. SortedSet](./7.-distributed-collections/#74-sortedset)
   * [7.5. ScoredSortedSet](./7.-distributed-collections/#75-scoredsortedset)
     * [7.5.1. Data partitioning](./7.-distributed-collections/#751-scoredsortedset-data-partitioning)
