@@ -70,6 +70,7 @@
     * [7.5.1. Data partitioning](./7.-distributed-collections/#751-scoredsortedset-data-partitioning)
     * [7.5.2. Listeners](./7.-distributed-collections/#752-scoredsortedset-listeners)
   * [7.6. LexSortedSet](./7.-distributed-collections/#76-lexsortedset)
+    * [7.6.1. Listeners](./7.-distributed-collections/#761-lexsortedset-listeners)
   * [7.7. List](./7.-distributed-collections/#77-list)
     * [7.7.1. Listeners](./7.-distributed-collections/#771-list-listeners)
   * [7.8. Queue](./7.-distributed-collections/#78-queue)
