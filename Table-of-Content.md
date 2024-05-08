@@ -3,7 +3,7 @@
   * [2.1. Programmatic configuration](./2.-Configuration/#21-programmatic-configuration)
   * [2.2. Declarative configuration](./2.-Configuration/#22-declarative-configuration)
     * [2.2.1. YAML file based configuration](./2.-Configuration#221-yaml-file-based-configuration)
-    * [2.2.2. Configuration variable syntax](./2.-Configuration#222-Variable-syntax)
+    * [2.2.2. Variable syntax](./2.-Configuration#222-Variable-syntax)
     * [2.2.3. Passwords encryption](./2.-Configuration#223-passwords-encryption)
   * [2.3. Common settings](./2.-Configuration/#23-common-settings)
   * [2.4. Cluster mode](./2.-Configuration/#24-cluster-mode)
