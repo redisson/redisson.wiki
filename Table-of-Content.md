@@ -3,7 +3,7 @@
   * [2.1. Programmatic configuration](./2.-Configuration/#21-programmatic-configuration)
   * [2.2. Declarative configuration](./2.-Configuration/#22-declarative-configuration)
     * [2.2.1. YAML file based configuration](./2.-Configuration#221-yaml-file-based-configuration)
-    * [2.2.2. Environmental variables and system properties](./2.-Configuration#222-environmental-variables-and-system-properties)
+    * [2.2.2. Environmental variables and system properties](./2.-Configuration#222-configuration-variable-syntax)
   * [2.3. Common settings](./2.-Configuration/#23-common-settings)
   * [2.4. Cluster mode](./2.-Configuration/#24-cluster-mode)
     * [2.4.1. Settings](./2.-Configuration/#241-cluster-settings)
