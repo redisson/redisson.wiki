@@ -100,6 +100,8 @@
     * [7.21.1. Listeners](./7.-distributed-collections/#7211-ring-buffer-listeners)
   * [7.22. Transfer Queue](./7.-distributed-collections/#722-transfer-queue)
   * [7.23. Time Series](./7.-distributed-collections/#723-time-series)
+  * [7.24. JSON Store](./7.-distributed-collections/#724-json-store)
+    * [7.24.1. Local cache](./7.-distributed-collections/#7241-json-store-local-cache)
 * [8. Distributed locks and synchronizers](./8.-distributed-locks-and-synchronizers)
   * [8.1. Lock](./8.-distributed-locks-and-synchronizers/#81-lock)
   * [8.2. Fair Lock](./8.-distributed-locks-and-synchronizers/#82-fair-lock)
