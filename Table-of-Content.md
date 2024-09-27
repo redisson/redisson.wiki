@@ -1,3 +1,6 @@
+## The documentation has been moved to [https://redisson.org/docs](https://redisson.org/docs)
+
+<!--
 * [1. Overview](./1.-Overview)
 * [2. Configuration](./2.-Configuration)
   * [2.1. Programmatic configuration](./2.-Configuration/#21-programmatic-configuration)
@@ -200,4 +203,4 @@
 * [16. Observability](./16.-Observability)
   * [16.1 Metrics](./16.-Observability/#161-metrics)
   * [16.2 Tracing](./16.-Observability/#162-tracing)
-
+-->
