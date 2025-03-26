@@ -1,4 +1,4 @@
-## The documentation has been moved to [https://redisson.pro/docs/](https://redisson.pro/docs/)
+## The documentation has been moved to [https://redisson.pro](https://redisson.pro)
 
 <!--
 ### [English](https://github.com/redisson/redisson/wiki/Table-of-Content) 
